@@ -136,8 +136,7 @@ export function AnalysisResults({
                             </p>
 
                             <p className="text-xs text-muted-foreground">
-                                The review contains no aspects recognized
-                                by the current extraction dictionary.
+                                No supported aspects were detected by the current hybrid analysis pipeline.
                             </p>
 
                         </div>

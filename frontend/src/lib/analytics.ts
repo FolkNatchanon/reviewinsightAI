@@ -1,4 +1,11 @@
-import type { AnalysisResult } from "@/types/analysis";
+import type {
+    AnalysisResult,
+    CategorizationMethod,
+} from "@/types/analysis";
+
+import {
+    categorizationMethodConfig,
+} from "@/lib/aspect";
 
 interface CategoryStatistics {
     category: string;
@@ -14,6 +21,20 @@ interface ComplaintStatistics {
     subcategory: string;
     count: number;
 }
+
+export const LOW_CONFIDENCE_THRESHOLD = 0.6;
+
+const categorizationMethodColors: Record<
+    CategorizationMethod,
+    string
+> = {
+    dictionary: "#64748b",
+    context_rule: "#06b6d4",
+    semantic: "#6366f1",
+    implicit_pattern: "#8b5cf6",
+    dictionary_fallback: "#94a3b8",
+    ambiguous_fallback: "#f59e0b",
+};
 
 export function calculateAnalytics(
     results: AnalysisResult[]
@@ -63,7 +84,82 @@ export function calculateAnalytics(
             ? (analyzedReviews / totalReviews) * 100
             : 0;
 
+    // ========================================
+    // Hybrid Aspect Detection Analytics
+    // ========================================
+
+    const explicitAspects = aspects.filter(
+        (aspect) => aspect.aspectType === "explicit"
+    ).length;
+
+    const implicitAspects = aspects.filter(
+        (aspect) => aspect.aspectType === "implicit"
+    ).length;
+
+    const explicitAspectRate =
+        percentage(explicitAspects);
+
+    const implicitAspectRate =
+        percentage(implicitAspects);
+
+    const lowConfidenceAspects = aspects.filter(
+        (aspect) =>
+            aspect.confidence < LOW_CONFIDENCE_THRESHOLD
+    ).length;
+
+    const lowConfidenceRate =
+        percentage(lowConfidenceAspects);
+
+    // Aspect Type Distribution
+
+    const aspectTypeDistribution = [
+        {
+            name: "Explicit",
+            value: explicitAspects,
+            rate: explicitAspectRate,
+            fill: "#2563eb",
+        },
+        {
+            name: "Implicit",
+            value: implicitAspects,
+            rate: implicitAspectRate,
+            fill: "#8b5cf6",
+        },
+    ];
+
+    // Categorization Method Statistics
+
+    const methodCounts: Record<
+        CategorizationMethod,
+        number
+    > = {
+        dictionary: 0,
+        context_rule: 0,
+        semantic: 0,
+        implicit_pattern: 0,
+        dictionary_fallback: 0,
+        ambiguous_fallback: 0,
+    };
+
+    for (const aspect of aspects) {
+        methodCounts[aspect.categorizationMethod] += 1;
+    }
+
+    const categorizationMethodDistribution = (
+        Object.keys(methodCounts) as CategorizationMethod[]
+    )
+        .map((method) => ({
+            method,
+            name: categorizationMethodConfig[method].label,
+            value: methodCounts[method],
+            rate: percentage(methodCounts[method]),
+            fill: categorizationMethodColors[method],
+        }))
+        .sort((a, b) => b.value - a.value);
+
+    // ========================================
     // Sentiment Distribution
+    // ========================================
 
     const sentimentDistribution = [
         {
@@ -83,7 +179,9 @@ export function calculateAnalytics(
         },
     ];
 
+    // ========================================
     // Category Statistics
+    // ========================================
 
     const categoryMap =
         new Map<string, CategoryStatistics>();
@@ -111,7 +209,9 @@ export function calculateAnalytics(
         categoryMap.values()
     ).sort((a, b) => b.total - a.total);
 
+    // ========================================
     // Top Complaints
+    // ========================================
 
     const complaintMap =
         new Map<string, ComplaintStatistics>();
@@ -121,7 +221,9 @@ export function calculateAnalytics(
             continue;
         }
 
-        const target = aspect.target.toLowerCase().trim();
+        const target = aspect.target
+            .toLowerCase()
+            .trim();
 
         const key = JSON.stringify([
             aspect.category,
@@ -147,7 +249,9 @@ export function calculateAnalytics(
         .sort((a, b) => b.count - a.count)
         .slice(0, 5);
 
+    // ========================================
     // Recent Reviews
+    // ========================================
 
     const recentReviews = [...results]
         .sort(
@@ -179,5 +283,22 @@ export function calculateAnalytics(
         categoryStatistics,
         topComplaints,
         recentReviews,
+
+        // Hybrid Analytics
+
+        explicitAspects,
+        implicitAspects,
+
+        explicitAspectRate,
+        implicitAspectRate,
+
+        lowConfidenceAspects,
+        lowConfidenceRate,
+
+        aspectTypeDistribution,
+        categorizationMethodDistribution,
     };
 }
+
+export type DashboardAnalytics =
+    ReturnType<typeof calculateAnalytics>;

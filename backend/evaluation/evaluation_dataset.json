@@ -1,0 +1,1772 @@
+[
+  {
+    "id": "E001",
+    "group": "explicit_single",
+    "review": "The soup was excessively salty.",
+    "expected_aspects": [
+      {
+        "target": "soup",
+        "category": "Food",
+        "subcategory": "Taste",
+        "sentiment": "negative",
+        "aspectType": "explicit",
+        "start": 4,
+        "end": 8
+      }
+    ]
+  },
+  {
+    "id": "E002",
+    "group": "explicit_single",
+    "review": "The burger was cooked perfectly.",
+    "expected_aspects": [
+      {
+        "target": "burger",
+        "category": "Food",
+        "subcategory": "Quality",
+        "sentiment": "positive",
+        "aspectType": "explicit",
+        "start": 4,
+        "end": 10
+      }
+    ]
+  },
+  {
+    "id": "E003",
+    "group": "explicit_single",
+    "review": "The waiter was extremely polite.",
+    "expected_aspects": [
+      {
+        "target": "waiter",
+        "category": "Service",
+        "subcategory": "Staff Attitude",
+        "sentiment": "positive",
+        "aspectType": "explicit",
+        "start": 4,
+        "end": 10
+      }
+    ]
+  },
+  {
+    "id": "E004",
+    "group": "explicit_single",
+    "review": "The prices were surprisingly affordable.",
+    "expected_aspects": [
+      {
+        "target": "prices",
+        "category": "Price",
+        "subcategory": "Affordability",
+        "sentiment": "positive",
+        "aspectType": "explicit",
+        "start": 4,
+        "end": 10
+      }
+    ]
+  },
+  {
+    "id": "E005",
+    "group": "explicit_single",
+    "review": "The atmosphere was peaceful.",
+    "expected_aspects": [
+      {
+        "target": "atmosphere",
+        "category": "Ambience",
+        "subcategory": "Noise Level",
+        "sentiment": "positive",
+        "aspectType": "explicit",
+        "start": 4,
+        "end": 14
+      }
+    ]
+  },
+  {
+    "id": "E006",
+    "group": "explicit_single",
+    "review": "The restroom was disgusting.",
+    "expected_aspects": [
+      {
+        "target": "restroom",
+        "category": "Facilities",
+        "subcategory": "Restroom",
+        "sentiment": "negative",
+        "aspectType": "explicit",
+        "start": 4,
+        "end": 12
+      }
+    ]
+  },
+  {
+    "id": "E007",
+    "group": "explicit_single",
+    "review": "The parking lot was convenient.",
+    "expected_aspects": [
+      {
+        "target": "parking lot",
+        "category": "Facilities",
+        "subcategory": "Parking",
+        "sentiment": "positive",
+        "aspectType": "explicit",
+        "start": 4,
+        "end": 15
+      }
+    ]
+  },
+  {
+    "id": "E008",
+    "group": "explicit_single",
+    "review": "The chicken was completely raw.",
+    "expected_aspects": [
+      {
+        "target": "chicken",
+        "category": "Food",
+        "subcategory": "Quality",
+        "sentiment": "negative",
+        "aspectType": "explicit",
+        "start": 4,
+        "end": 11
+      }
+    ]
+  },
+  {
+    "id": "E009",
+    "group": "explicit_single",
+    "review": "The pasta was bland.",
+    "expected_aspects": [
+      {
+        "target": "pasta",
+        "category": "Food",
+        "subcategory": "Taste",
+        "sentiment": "negative",
+        "aspectType": "explicit",
+        "start": 4,
+        "end": 9
+      }
+    ]
+  },
+  {
+    "id": "E010",
+    "group": "explicit_single",
+    "review": "The service was incredibly fast.",
+    "expected_aspects": [
+      {
+        "target": "service",
+        "category": "Service",
+        "subcategory": "Waiting Time",
+        "sentiment": "positive",
+        "aspectType": "explicit",
+        "start": 4,
+        "end": 11
+      }
+    ]
+  },
+  {
+    "id": "E011",
+    "group": "explicit_single",
+    "review": "The seating was uncomfortable.",
+    "expected_aspects": [
+      {
+        "target": "seating",
+        "category": "Ambience",
+        "subcategory": "Comfort",
+        "sentiment": "negative",
+        "aspectType": "explicit",
+        "start": 4,
+        "end": 11
+      }
+    ]
+  },
+  {
+    "id": "E012",
+    "group": "explicit_single",
+    "review": "The decor looked outdated.",
+    "expected_aspects": [
+      {
+        "target": "decor",
+        "category": "Ambience",
+        "subcategory": "Decoration",
+        "sentiment": "negative",
+        "aspectType": "explicit",
+        "start": 4,
+        "end": 9
+      }
+    ]
+  },
+  {
+    "id": "E013",
+    "group": "explicit_single",
+    "review": "The wifi worked perfectly.",
+    "expected_aspects": [
+      {
+        "target": "wifi",
+        "category": "Facilities",
+        "subcategory": "Internet",
+        "sentiment": "positive",
+        "aspectType": "explicit",
+        "start": 4,
+        "end": 8
+      }
+    ]
+  },
+  {
+    "id": "E014",
+    "group": "explicit_single",
+    "review": "The salad contained fresh vegetables.",
+    "expected_aspects": [
+      {
+        "target": "salad",
+        "category": "Food",
+        "subcategory": "Freshness",
+        "sentiment": "positive",
+        "aspectType": "explicit",
+        "start": 4,
+        "end": 9
+      }
+    ]
+  },
+  {
+    "id": "E015",
+    "group": "explicit_single",
+    "review": "The portion was generous.",
+    "expected_aspects": [
+      {
+        "target": "portion",
+        "category": "Food",
+        "subcategory": "Portion Size",
+        "sentiment": "positive",
+        "aspectType": "explicit",
+        "start": 4,
+        "end": 11
+      }
+    ]
+  },
+  {
+    "id": "E016",
+    "group": "explicit_single",
+    "review": "The reservation was confirmed.",
+    "expected_aspects": [
+      {
+        "target": "reservation",
+        "category": "Service",
+        "subcategory": "Reservation",
+        "sentiment": "neutral",
+        "aspectType": "explicit",
+        "start": 4,
+        "end": 15
+      }
+    ]
+  },
+  {
+    "id": "E017",
+    "group": "explicit_single",
+    "review": "The menu is available in English.",
+    "expected_aspects": [
+      {
+        "target": "menu",
+        "category": "Food",
+        "subcategory": "Menu Variety",
+        "sentiment": "neutral",
+        "aspectType": "explicit",
+        "start": 4,
+        "end": 8
+      }
+    ]
+  },
+  {
+    "id": "E018",
+    "group": "explicit_single",
+    "review": "The bill was printed on paper.",
+    "expected_aspects": [
+      {
+        "target": "bill",
+        "category": "Price",
+        "subcategory": "Affordability",
+        "sentiment": "neutral",
+        "aspectType": "explicit",
+        "start": 4,
+        "end": 8
+      }
+    ]
+  },
+  {
+    "id": "E019",
+    "group": "explicit_single",
+    "review": "The location is on the second floor.",
+    "expected_aspects": [
+      {
+        "target": "location",
+        "category": "Facilities",
+        "subcategory": "Location",
+        "sentiment": "neutral",
+        "aspectType": "explicit",
+        "start": 4,
+        "end": 12
+      }
+    ]
+  },
+  {
+    "id": "E020",
+    "group": "explicit_single",
+    "review": "The coffee was lukewarm.",
+    "expected_aspects": [
+      {
+        "target": "coffee",
+        "category": "Food",
+        "subcategory": "Temperature",
+        "sentiment": "negative",
+        "aspectType": "explicit",
+        "start": 4,
+        "end": 10
+      }
+    ]
+  },
+  {
+    "id": "E021",
+    "group": "explicit_multiple",
+    "review": "The pizza was tasty and the staff were helpful.",
+    "expected_aspects": [
+      {
+        "target": "pizza",
+        "category": "Food",
+        "subcategory": "Taste",
+        "sentiment": "positive",
+        "aspectType": "explicit",
+        "start": 4,
+        "end": 9
+      },
+      {
+        "target": "staff",
+        "category": "Service",
+        "subcategory": "Staff Attitude",
+        "sentiment": "positive",
+        "aspectType": "explicit",
+        "start": 28,
+        "end": 33
+      }
+    ]
+  },
+  {
+    "id": "E022",
+    "group": "explicit_multiple",
+    "review": "The steak was burnt and the prices were expensive.",
+    "expected_aspects": [
+      {
+        "target": "steak",
+        "category": "Food",
+        "subcategory": "Quality",
+        "sentiment": "negative",
+        "aspectType": "explicit",
+        "start": 4,
+        "end": 9
+      },
+      {
+        "target": "prices",
+        "category": "Price",
+        "subcategory": "Affordability",
+        "sentiment": "negative",
+        "aspectType": "explicit",
+        "start": 28,
+        "end": 34
+      }
+    ]
+  },
+  {
+    "id": "E023",
+    "group": "explicit_multiple",
+    "review": "The service was quick and the seating was comfortable.",
+    "expected_aspects": [
+      {
+        "target": "service",
+        "category": "Service",
+        "subcategory": "Waiting Time",
+        "sentiment": "positive",
+        "aspectType": "explicit",
+        "start": 4,
+        "end": 11
+      },
+      {
+        "target": "seating",
+        "category": "Ambience",
+        "subcategory": "Comfort",
+        "sentiment": "positive",
+        "aspectType": "explicit",
+        "start": 30,
+        "end": 37
+      }
+    ]
+  },
+  {
+    "id": "E024",
+    "group": "explicit_multiple",
+    "review": "The soup was cold and the restroom was filthy.",
+    "expected_aspects": [
+      {
+        "target": "soup",
+        "category": "Food",
+        "subcategory": "Temperature",
+        "sentiment": "negative",
+        "aspectType": "explicit",
+        "start": 4,
+        "end": 8
+      },
+      {
+        "target": "restroom",
+        "category": "Facilities",
+        "subcategory": "Restroom",
+        "sentiment": "negative",
+        "aspectType": "explicit",
+        "start": 26,
+        "end": 34
+      }
+    ]
+  },
+  {
+    "id": "E025",
+    "group": "explicit_multiple",
+    "review": "The decor was beautiful and the waiter was friendly.",
+    "expected_aspects": [
+      {
+        "target": "decor",
+        "category": "Ambience",
+        "subcategory": "Decoration",
+        "sentiment": "positive",
+        "aspectType": "explicit",
+        "start": 4,
+        "end": 9
+      },
+      {
+        "target": "waiter",
+        "category": "Service",
+        "subcategory": "Staff Attitude",
+        "sentiment": "positive",
+        "aspectType": "explicit",
+        "start": 32,
+        "end": 38
+      }
+    ]
+  },
+  {
+    "id": "E026",
+    "group": "explicit_multiple",
+    "review": "The pasta was greasy and the service was slow.",
+    "expected_aspects": [
+      {
+        "target": "pasta",
+        "category": "Food",
+        "subcategory": "Quality",
+        "sentiment": "negative",
+        "aspectType": "explicit",
+        "start": 4,
+        "end": 9
+      },
+      {
+        "target": "service",
+        "category": "Service",
+        "subcategory": "Waiting Time",
+        "sentiment": "negative",
+        "aspectType": "explicit",
+        "start": 29,
+        "end": 36
+      }
+    ]
+  },
+  {
+    "id": "E027",
+    "group": "explicit_multiple",
+    "review": "The parking was easy and the wifi was reliable.",
+    "expected_aspects": [
+      {
+        "target": "parking",
+        "category": "Facilities",
+        "subcategory": "Parking",
+        "sentiment": "positive",
+        "aspectType": "explicit",
+        "start": 4,
+        "end": 11
+      },
+      {
+        "target": "wifi",
+        "category": "Facilities",
+        "subcategory": "Internet",
+        "sentiment": "positive",
+        "aspectType": "explicit",
+        "start": 29,
+        "end": 33
+      }
+    ]
+  },
+  {
+    "id": "E028",
+    "group": "explicit_multiple",
+    "review": "The dessert was delicious and the price was reasonable.",
+    "expected_aspects": [
+      {
+        "target": "dessert",
+        "category": "Food",
+        "subcategory": "Taste",
+        "sentiment": "positive",
+        "aspectType": "explicit",
+        "start": 4,
+        "end": 11
+      },
+      {
+        "target": "price",
+        "category": "Price",
+        "subcategory": "Affordability",
+        "sentiment": "positive",
+        "aspectType": "explicit",
+        "start": 34,
+        "end": 39
+      }
+    ]
+  },
+  {
+    "id": "E029",
+    "group": "explicit_multiple",
+    "review": "The chicken was undercooked and the atmosphere was noisy.",
+    "expected_aspects": [
+      {
+        "target": "chicken",
+        "category": "Food",
+        "subcategory": "Quality",
+        "sentiment": "negative",
+        "aspectType": "explicit",
+        "start": 4,
+        "end": 11
+      },
+      {
+        "target": "atmosphere",
+        "category": "Ambience",
+        "subcategory": "Noise Level",
+        "sentiment": "negative",
+        "aspectType": "explicit",
+        "start": 36,
+        "end": 46
+      }
+    ]
+  },
+  {
+    "id": "E030",
+    "group": "explicit_multiple",
+    "review": "The table was dirty and the manager was rude.",
+    "expected_aspects": [
+      {
+        "target": "table",
+        "category": "Ambience",
+        "subcategory": "Cleanliness",
+        "sentiment": "negative",
+        "aspectType": "explicit",
+        "start": 4,
+        "end": 9
+      },
+      {
+        "target": "manager",
+        "category": "Service",
+        "subcategory": "Staff Attitude",
+        "sentiment": "negative",
+        "aspectType": "explicit",
+        "start": 28,
+        "end": 35
+      }
+    ]
+  },
+  {
+    "id": "E031",
+    "group": "explicit_multiple",
+    "review": "The rice was fresh and the employees were attentive.",
+    "expected_aspects": [
+      {
+        "target": "rice",
+        "category": "Food",
+        "subcategory": "Freshness",
+        "sentiment": "positive",
+        "aspectType": "explicit",
+        "start": 4,
+        "end": 8
+      },
+      {
+        "target": "employees",
+        "category": "Service",
+        "subcategory": "Staff Attitude",
+        "sentiment": "positive",
+        "aspectType": "explicit",
+        "start": 27,
+        "end": 36
+      }
+    ]
+  },
+  {
+    "id": "E032",
+    "group": "explicit_multiple",
+    "review": "The reservation was recorded and the bill was printed.",
+    "expected_aspects": [
+      {
+        "target": "reservation",
+        "category": "Service",
+        "subcategory": "Reservation",
+        "sentiment": "neutral",
+        "aspectType": "explicit",
+        "start": 4,
+        "end": 15
+      },
+      {
+        "target": "bill",
+        "category": "Price",
+        "subcategory": "Affordability",
+        "sentiment": "neutral",
+        "aspectType": "explicit",
+        "start": 37,
+        "end": 41
+      }
+    ]
+  },
+  {
+    "id": "E033",
+    "group": "explicit_multiple",
+    "review": "The soup was hot and the waiter was professional.",
+    "expected_aspects": [
+      {
+        "target": "soup",
+        "category": "Food",
+        "subcategory": "Temperature",
+        "sentiment": "positive",
+        "aspectType": "explicit",
+        "start": 4,
+        "end": 8
+      },
+      {
+        "target": "waiter",
+        "category": "Service",
+        "subcategory": "Staff Attitude",
+        "sentiment": "positive",
+        "aspectType": "explicit",
+        "start": 25,
+        "end": 31
+      }
+    ]
+  },
+  {
+    "id": "E034",
+    "group": "explicit_multiple",
+    "review": "The portions were tiny and the chairs were uncomfortable.",
+    "expected_aspects": [
+      {
+        "target": "portions",
+        "category": "Food",
+        "subcategory": "Portion Size",
+        "sentiment": "negative",
+        "aspectType": "explicit",
+        "start": 4,
+        "end": 12
+      },
+      {
+        "target": "chairs",
+        "category": "Ambience",
+        "subcategory": "Comfort",
+        "sentiment": "negative",
+        "aspectType": "explicit",
+        "start": 31,
+        "end": 37
+      }
+    ]
+  },
+  {
+    "id": "E035",
+    "group": "explicit_multiple",
+    "review": "The burger was delicious and the interior was modern.",
+    "expected_aspects": [
+      {
+        "target": "burger",
+        "category": "Food",
+        "subcategory": "Taste",
+        "sentiment": "positive",
+        "aspectType": "explicit",
+        "start": 4,
+        "end": 10
+      },
+      {
+        "target": "interior",
+        "category": "Ambience",
+        "subcategory": "Decoration",
+        "sentiment": "positive",
+        "aspectType": "explicit",
+        "start": 33,
+        "end": 41
+      }
+    ]
+  },
+  {
+    "id": "E036",
+    "group": "semantic_context",
+    "review": "The steak felt like chewing leather.",
+    "expected_aspects": [
+      {
+        "target": "steak",
+        "category": "Food",
+        "subcategory": "Quality",
+        "sentiment": "negative",
+        "aspectType": "explicit",
+        "start": 4,
+        "end": 9
+      }
+    ]
+  },
+  {
+    "id": "E037",
+    "group": "semantic_context",
+    "review": "The soup had already lost all its heat.",
+    "expected_aspects": [
+      {
+        "target": "soup",
+        "category": "Food",
+        "subcategory": "Temperature",
+        "sentiment": "negative",
+        "aspectType": "explicit",
+        "start": 4,
+        "end": 8
+      }
+    ]
+  },
+  {
+    "id": "E038",
+    "group": "semantic_context",
+    "review": "The service seemed to take half the evening.",
+    "expected_aspects": [
+      {
+        "target": "service",
+        "category": "Service",
+        "subcategory": "Waiting Time",
+        "sentiment": "negative",
+        "aspectType": "explicit",
+        "start": 4,
+        "end": 11
+      }
+    ]
+  },
+  {
+    "id": "E039",
+    "group": "semantic_context",
+    "review": "The atmosphere made everyone raise their voices.",
+    "expected_aspects": [
+      {
+        "target": "atmosphere",
+        "category": "Ambience",
+        "subcategory": "Noise Level",
+        "sentiment": "negative",
+        "aspectType": "explicit",
+        "start": 4,
+        "end": 14
+      }
+    ]
+  },
+  {
+    "id": "E040",
+    "group": "semantic_context",
+    "review": "The meal could hardly satisfy a child.",
+    "expected_aspects": [
+      {
+        "target": "meal",
+        "category": "Food",
+        "subcategory": "Portion Size",
+        "sentiment": "negative",
+        "aspectType": "explicit",
+        "start": 4,
+        "end": 8
+      }
+    ]
+  },
+  {
+    "id": "E041",
+    "group": "semantic_context",
+    "review": "The chicken had a strange rubber-like texture.",
+    "expected_aspects": [
+      {
+        "target": "chicken",
+        "category": "Food",
+        "subcategory": "Quality",
+        "sentiment": "negative",
+        "aspectType": "explicit",
+        "start": 4,
+        "end": 11
+      }
+    ]
+  },
+  {
+    "id": "E042",
+    "group": "semantic_context",
+    "review": "The pizza had an impressive balance of herbs.",
+    "expected_aspects": [
+      {
+        "target": "pizza",
+        "category": "Food",
+        "subcategory": "Taste",
+        "sentiment": "positive",
+        "aspectType": "explicit",
+        "start": 4,
+        "end": 9
+      }
+    ]
+  },
+  {
+    "id": "E043",
+    "group": "semantic_context",
+    "review": "The service was completed in record time.",
+    "expected_aspects": [
+      {
+        "target": "service",
+        "category": "Service",
+        "subcategory": "Waiting Time",
+        "sentiment": "positive",
+        "aspectType": "explicit",
+        "start": 4,
+        "end": 11
+      }
+    ]
+  },
+  {
+    "id": "E044",
+    "group": "semantic_context",
+    "review": "The atmosphere felt like a library.",
+    "expected_aspects": [
+      {
+        "target": "atmosphere",
+        "category": "Ambience",
+        "subcategory": "Noise Level",
+        "sentiment": "neutral",
+        "aspectType": "explicit",
+        "start": 4,
+        "end": 14
+      }
+    ]
+  },
+  {
+    "id": "E045",
+    "group": "semantic_context",
+    "review": "The food surpassed everything I had imagined.",
+    "expected_aspects": [
+      {
+        "target": "food",
+        "category": "Food",
+        "subcategory": "General",
+        "sentiment": "positive",
+        "aspectType": "explicit",
+        "start": 4,
+        "end": 8
+      }
+    ]
+  },
+  {
+    "id": "E046",
+    "group": "semantic_context",
+    "review": "The service met all my expectations.",
+    "expected_aspects": [
+      {
+        "target": "service",
+        "category": "Service",
+        "subcategory": "General",
+        "sentiment": "positive",
+        "aspectType": "explicit",
+        "start": 4,
+        "end": 11
+      }
+    ]
+  },
+  {
+    "id": "E047",
+    "group": "semantic_context",
+    "review": "The atmosphere made me feel at home.",
+    "expected_aspects": [
+      {
+        "target": "atmosphere",
+        "category": "Ambience",
+        "subcategory": "Comfort",
+        "sentiment": "positive",
+        "aspectType": "explicit",
+        "start": 4,
+        "end": 14
+      }
+    ]
+  },
+  {
+    "id": "E048",
+    "group": "semantic_context",
+    "review": "The bread seemed to have been baked days ago.",
+    "expected_aspects": [
+      {
+        "target": "bread",
+        "category": "Food",
+        "subcategory": "Freshness",
+        "sentiment": "negative",
+        "aspectType": "explicit",
+        "start": 4,
+        "end": 9
+      }
+    ]
+  },
+  {
+    "id": "E049",
+    "group": "semantic_context",
+    "review": "The dessert tasted overwhelmingly of sugar.",
+    "expected_aspects": [
+      {
+        "target": "dessert",
+        "category": "Food",
+        "subcategory": "Taste",
+        "sentiment": "negative",
+        "aspectType": "explicit",
+        "start": 4,
+        "end": 11
+      }
+    ]
+  },
+  {
+    "id": "E050",
+    "group": "semantic_context",
+    "review": "The meal left me completely satisfied.",
+    "expected_aspects": [
+      {
+        "target": "meal",
+        "category": "Food",
+        "subcategory": "General",
+        "sentiment": "positive",
+        "aspectType": "explicit",
+        "start": 4,
+        "end": 8
+      }
+    ]
+  },
+  {
+    "id": "E051",
+    "group": "implicit",
+    "review": "We waited for 70 minutes before anyone helped us.",
+    "expected_aspects": [
+      {
+        "target": "waited for 70 minutes",
+        "category": "Service",
+        "subcategory": "Waiting Time",
+        "sentiment": "negative",
+        "aspectType": "implicit",
+        "start": 3,
+        "end": 24
+      }
+    ]
+  },
+  {
+    "id": "E052",
+    "group": "implicit",
+    "review": "We waited for five minutes and that was fine.",
+    "expected_aspects": [
+      {
+        "target": "waited for five minutes",
+        "category": "Service",
+        "subcategory": "Waiting Time",
+        "sentiment": "neutral",
+        "aspectType": "implicit",
+        "start": 3,
+        "end": 26
+      }
+    ]
+  },
+  {
+    "id": "E053",
+    "group": "implicit",
+    "review": "It cost us a fortune for such an ordinary experience.",
+    "expected_aspects": [
+      {
+        "target": "cost",
+        "category": "Price",
+        "subcategory": "Affordability",
+        "sentiment": "negative",
+        "aspectType": "explicit",
+        "start": 3,
+        "end": 7
+      }
+    ]
+  },
+  {
+    "id": "E054",
+    "group": "implicit",
+    "review": "Definitely worth every penny we spent.",
+    "expected_aspects": [
+      {
+        "target": "worth every penny",
+        "category": "Price",
+        "subcategory": "Value for Money",
+        "sentiment": "positive",
+        "aspectType": "implicit",
+        "start": 11,
+        "end": 28
+      }
+    ]
+  },
+  {
+    "id": "E055",
+    "group": "implicit",
+    "review": "Everything was cooked to perfection.",
+    "expected_aspects": [
+      {
+        "target": "cooked to perfection",
+        "category": "Food",
+        "subcategory": "Quality",
+        "sentiment": "positive",
+        "aspectType": "implicit",
+        "start": 15,
+        "end": 35
+      }
+    ]
+  },
+  {
+    "id": "E056",
+    "group": "implicit",
+    "review": "It was too tough to eat without a knife.",
+    "expected_aspects": [
+      {
+        "target": "too tough to eat",
+        "category": "Food",
+        "subcategory": "Quality",
+        "sentiment": "negative",
+        "aspectType": "implicit",
+        "start": 7,
+        "end": 23
+      }
+    ]
+  },
+  {
+    "id": "E057",
+    "group": "implicit",
+    "review": "We couldn't hear each other at all.",
+    "expected_aspects": [
+      {
+        "target": "couldn't hear each other",
+        "category": "Ambience",
+        "subcategory": "Noise Level",
+        "sentiment": "negative",
+        "aspectType": "implicit",
+        "start": 3,
+        "end": 27
+      }
+    ]
+  },
+  {
+    "id": "E058",
+    "group": "implicit",
+    "review": "There was nowhere to sit during our visit.",
+    "expected_aspects": [
+      {
+        "target": "nowhere to sit",
+        "category": "Ambience",
+        "subcategory": "Comfort",
+        "sentiment": "negative",
+        "aspectType": "implicit",
+        "start": 10,
+        "end": 24
+      }
+    ]
+  },
+  {
+    "id": "E059",
+    "group": "implicit",
+    "review": "I left feeling still hungry after eating.",
+    "expected_aspects": [
+      {
+        "target": "still hungry after eating",
+        "category": "Food",
+        "subcategory": "Portion Size",
+        "sentiment": "negative",
+        "aspectType": "implicit",
+        "start": 15,
+        "end": 40
+      }
+    ]
+  },
+  {
+    "id": "E060",
+    "group": "implicit",
+    "review": "Everything was served lukewarm.",
+    "expected_aspects": [
+      {
+        "target": "served lukewarm",
+        "category": "Food",
+        "subcategory": "Temperature",
+        "sentiment": "negative",
+        "aspectType": "implicit",
+        "start": 15,
+        "end": 30
+      }
+    ]
+  },
+  {
+    "id": "E061",
+    "group": "implicit",
+    "review": "It was far too salty for me.",
+    "expected_aspects": [
+      {
+        "target": "too salty",
+        "category": "Food",
+        "subcategory": "Taste",
+        "sentiment": "negative",
+        "aspectType": "implicit",
+        "start": 11,
+        "end": 20
+      }
+    ]
+  },
+  {
+    "id": "E062",
+    "group": "implicit",
+    "review": "It completely lacked flavor.",
+    "expected_aspects": [
+      {
+        "target": "flavor",
+        "category": "Food",
+        "subcategory": "Taste",
+        "sentiment": "negative",
+        "aspectType": "explicit",
+        "start": 21,
+        "end": 27
+      }
+    ]
+  },
+  {
+    "id": "E063",
+    "group": "implicit",
+    "review": "They made us stand outside for an hour.",
+    "expected_aspects": [
+      {
+        "target": "stand outside for an hour",
+        "category": "Service",
+        "subcategory": "Waiting Time",
+        "sentiment": "negative",
+        "aspectType": "implicit",
+        "start": 13,
+        "end": 38
+      }
+    ]
+  },
+  {
+    "id": "E064",
+    "group": "implicit",
+    "review": "We had to shout just to communicate.",
+    "expected_aspects": [
+      {
+        "target": "shout just to communicate",
+        "category": "Ambience",
+        "subcategory": "Noise Level",
+        "sentiment": "negative",
+        "aspectType": "implicit",
+        "start": 10,
+        "end": 35
+      }
+    ]
+  },
+  {
+    "id": "E065",
+    "group": "implicit",
+    "review": "I needed another helping to feel full.",
+    "expected_aspects": [
+      {
+        "target": "needed another helping",
+        "category": "Food",
+        "subcategory": "Portion Size",
+        "sentiment": "negative",
+        "aspectType": "implicit",
+        "start": 2,
+        "end": 24
+      }
+    ]
+  },
+  {
+    "id": "E066",
+    "group": "implicit",
+    "review": "My wallet was crying by the end.",
+    "expected_aspects": [
+      {
+        "target": "My wallet was crying",
+        "category": "Price",
+        "subcategory": "Affordability",
+        "sentiment": "negative",
+        "aspectType": "implicit",
+        "start": 0,
+        "end": 20
+      }
+    ]
+  },
+  {
+    "id": "E067",
+    "group": "implicit",
+    "review": "Nobody acknowledged us when we arrived.",
+    "expected_aspects": [
+      {
+        "target": "Nobody acknowledged us",
+        "category": "Service",
+        "subcategory": "Staff Attitude",
+        "sentiment": "negative",
+        "aspectType": "implicit",
+        "start": 0,
+        "end": 22
+      }
+    ]
+  },
+  {
+    "id": "E068",
+    "group": "implicit",
+    "review": "Everything arrived quickly after we sat down.",
+    "expected_aspects": [
+      {
+        "target": "arrived quickly",
+        "category": "Service",
+        "subcategory": "Waiting Time",
+        "sentiment": "positive",
+        "aspectType": "implicit",
+        "start": 11,
+        "end": 26
+      }
+    ]
+  },
+  {
+    "id": "E069",
+    "group": "implicit",
+    "review": "It was barely warm by the time we received it.",
+    "expected_aspects": [
+      {
+        "target": "barely warm",
+        "category": "Food",
+        "subcategory": "Temperature",
+        "sentiment": "negative",
+        "aspectType": "implicit",
+        "start": 7,
+        "end": 18
+      }
+    ]
+  },
+  {
+    "id": "E070",
+    "group": "implicit",
+    "review": "There was not enough room to move comfortably.",
+    "expected_aspects": [
+      {
+        "target": "not enough room to move",
+        "category": "Ambience",
+        "subcategory": "Comfort",
+        "sentiment": "negative",
+        "aspectType": "implicit",
+        "start": 10,
+        "end": 33
+      }
+    ]
+  },
+  {
+    "id": "E071",
+    "group": "mixed_sentiment",
+    "review": "The soup was delicious but the waiter was rude.",
+    "expected_aspects": [
+      {
+        "target": "soup",
+        "category": "Food",
+        "subcategory": "Taste",
+        "sentiment": "positive",
+        "aspectType": "explicit",
+        "start": 4,
+        "end": 8
+      },
+      {
+        "target": "waiter",
+        "category": "Service",
+        "subcategory": "Staff Attitude",
+        "sentiment": "negative",
+        "aspectType": "explicit",
+        "start": 31,
+        "end": 37
+      }
+    ]
+  },
+  {
+    "id": "E072",
+    "group": "mixed_sentiment",
+    "review": "The service was slow but the dessert was excellent.",
+    "expected_aspects": [
+      {
+        "target": "service",
+        "category": "Service",
+        "subcategory": "Waiting Time",
+        "sentiment": "negative",
+        "aspectType": "explicit",
+        "start": 4,
+        "end": 11
+      },
+      {
+        "target": "dessert",
+        "category": "Food",
+        "subcategory": "Menu Items",
+        "sentiment": "positive",
+        "aspectType": "explicit",
+        "start": 29,
+        "end": 36
+      }
+    ]
+  },
+  {
+    "id": "E073",
+    "group": "mixed_sentiment",
+    "review": "The prices were high but the staff were welcoming.",
+    "expected_aspects": [
+      {
+        "target": "prices",
+        "category": "Price",
+        "subcategory": "Affordability",
+        "sentiment": "negative",
+        "aspectType": "explicit",
+        "start": 4,
+        "end": 10
+      },
+      {
+        "target": "staff",
+        "category": "Service",
+        "subcategory": "Staff Attitude",
+        "sentiment": "positive",
+        "aspectType": "explicit",
+        "start": 29,
+        "end": 34
+      }
+    ]
+  },
+  {
+    "id": "E074",
+    "group": "mixed_sentiment",
+    "review": "The chicken was burnt but the atmosphere was peaceful.",
+    "expected_aspects": [
+      {
+        "target": "chicken",
+        "category": "Food",
+        "subcategory": "Quality",
+        "sentiment": "negative",
+        "aspectType": "explicit",
+        "start": 4,
+        "end": 11
+      },
+      {
+        "target": "atmosphere",
+        "category": "Ambience",
+        "subcategory": "Noise Level",
+        "sentiment": "positive",
+        "aspectType": "explicit",
+        "start": 30,
+        "end": 40
+      }
+    ]
+  },
+  {
+    "id": "E075",
+    "group": "mixed_sentiment",
+    "review": "The pizza was tasty but the restroom was dirty.",
+    "expected_aspects": [
+      {
+        "target": "pizza",
+        "category": "Food",
+        "subcategory": "Taste",
+        "sentiment": "positive",
+        "aspectType": "explicit",
+        "start": 4,
+        "end": 9
+      },
+      {
+        "target": "restroom",
+        "category": "Facilities",
+        "subcategory": "Restroom",
+        "sentiment": "negative",
+        "aspectType": "explicit",
+        "start": 28,
+        "end": 36
+      }
+    ]
+  },
+  {
+    "id": "E076",
+    "group": "mixed_sentiment",
+    "review": "The seating was comfortable but the service was terrible.",
+    "expected_aspects": [
+      {
+        "target": "seating",
+        "category": "Ambience",
+        "subcategory": "Comfort",
+        "sentiment": "positive",
+        "aspectType": "explicit",
+        "start": 4,
+        "end": 11
+      },
+      {
+        "target": "service",
+        "category": "Service",
+        "subcategory": "General",
+        "sentiment": "negative",
+        "aspectType": "explicit",
+        "start": 36,
+        "end": 43
+      }
+    ]
+  },
+  {
+    "id": "E077",
+    "group": "mixed_sentiment",
+    "review": "The parking was difficult but the coffee was delicious.",
+    "expected_aspects": [
+      {
+        "target": "parking",
+        "category": "Facilities",
+        "subcategory": "Parking",
+        "sentiment": "negative",
+        "aspectType": "explicit",
+        "start": 4,
+        "end": 11
+      },
+      {
+        "target": "coffee",
+        "category": "Food",
+        "subcategory": "Taste",
+        "sentiment": "positive",
+        "aspectType": "explicit",
+        "start": 34,
+        "end": 40
+      }
+    ]
+  },
+  {
+    "id": "E078",
+    "group": "mixed_sentiment",
+    "review": "The pasta was bland but it was worth every penny.",
+    "expected_aspects": [
+      {
+        "target": "pasta",
+        "category": "Food",
+        "subcategory": "Taste",
+        "sentiment": "negative",
+        "aspectType": "explicit",
+        "start": 4,
+        "end": 9
+      },
+      {
+        "target": "worth every penny",
+        "category": "Price",
+        "subcategory": "Value for Money",
+        "sentiment": "positive",
+        "aspectType": "implicit",
+        "start": 31,
+        "end": 48
+      }
+    ]
+  },
+  {
+    "id": "E079",
+    "group": "mixed_sentiment",
+    "review": "We waited for 90 minutes but the steak was amazing.",
+    "expected_aspects": [
+      {
+        "target": "waited for 90 minutes",
+        "category": "Service",
+        "subcategory": "Waiting Time",
+        "sentiment": "negative",
+        "aspectType": "implicit",
+        "start": 3,
+        "end": 24
+      },
+      {
+        "target": "steak",
+        "category": "Food",
+        "subcategory": "Menu Items",
+        "sentiment": "positive",
+        "aspectType": "explicit",
+        "start": 33,
+        "end": 38
+      }
+    ]
+  },
+  {
+    "id": "E080",
+    "group": "mixed_sentiment",
+    "review": "The food was fresh but we couldn't hear each other.",
+    "expected_aspects": [
+      {
+        "target": "food",
+        "category": "Food",
+        "subcategory": "Freshness",
+        "sentiment": "positive",
+        "aspectType": "explicit",
+        "start": 4,
+        "end": 8
+      },
+      {
+        "target": "couldn't hear each other",
+        "category": "Ambience",
+        "subcategory": "Noise Level",
+        "sentiment": "negative",
+        "aspectType": "implicit",
+        "start": 26,
+        "end": 50
+      }
+    ]
+  },
+  {
+    "id": "E081",
+    "group": "mixed_sentiment",
+    "review": "The decor was modern but the wifi was unreliable.",
+    "expected_aspects": [
+      {
+        "target": "decor",
+        "category": "Ambience",
+        "subcategory": "Decoration",
+        "sentiment": "positive",
+        "aspectType": "explicit",
+        "start": 4,
+        "end": 9
+      },
+      {
+        "target": "wifi",
+        "category": "Facilities",
+        "subcategory": "Internet",
+        "sentiment": "negative",
+        "aspectType": "explicit",
+        "start": 29,
+        "end": 33
+      }
+    ]
+  },
+  {
+    "id": "E082",
+    "group": "mixed_sentiment",
+    "review": "The burger was cold but the employees were helpful.",
+    "expected_aspects": [
+      {
+        "target": "burger",
+        "category": "Food",
+        "subcategory": "Temperature",
+        "sentiment": "negative",
+        "aspectType": "explicit",
+        "start": 4,
+        "end": 10
+      },
+      {
+        "target": "employees",
+        "category": "Service",
+        "subcategory": "Staff Attitude",
+        "sentiment": "positive",
+        "aspectType": "explicit",
+        "start": 28,
+        "end": 37
+      }
+    ]
+  },
+  {
+    "id": "E083",
+    "group": "mixed_sentiment",
+    "review": "The meal was excellent but there was nowhere to sit.",
+    "expected_aspects": [
+      {
+        "target": "meal",
+        "category": "Food",
+        "subcategory": "General",
+        "sentiment": "positive",
+        "aspectType": "explicit",
+        "start": 4,
+        "end": 8
+      },
+      {
+        "target": "nowhere to sit",
+        "category": "Ambience",
+        "subcategory": "Comfort",
+        "sentiment": "negative",
+        "aspectType": "implicit",
+        "start": 37,
+        "end": 51
+      }
+    ]
+  },
+  {
+    "id": "E084",
+    "group": "mixed_sentiment",
+    "review": "The price was reasonable but the portions were tiny.",
+    "expected_aspects": [
+      {
+        "target": "price",
+        "category": "Price",
+        "subcategory": "Affordability",
+        "sentiment": "positive",
+        "aspectType": "explicit",
+        "start": 4,
+        "end": 9
+      },
+      {
+        "target": "portions",
+        "category": "Food",
+        "subcategory": "Portion Size",
+        "sentiment": "negative",
+        "aspectType": "explicit",
+        "start": 33,
+        "end": 41
+      }
+    ]
+  },
+  {
+    "id": "E085",
+    "group": "mixed_sentiment",
+    "review": "The reservation was confirmed but the service was awful.",
+    "expected_aspects": [
+      {
+        "target": "reservation",
+        "category": "Service",
+        "subcategory": "Reservation",
+        "sentiment": "neutral",
+        "aspectType": "explicit",
+        "start": 4,
+        "end": 15
+      },
+      {
+        "target": "service",
+        "category": "Service",
+        "subcategory": "General",
+        "sentiment": "negative",
+        "aspectType": "explicit",
+        "start": 38,
+        "end": 45
+      }
+    ]
+  },
+  {
+    "id": "E086",
+    "group": "ambiguous_context",
+    "review": "The soup was cold and unpleasantly salty.",
+    "expected_aspects": [
+      {
+        "target": "soup",
+        "category": "Food",
+        "subcategory": "Menu Items",
+        "sentiment": "negative",
+        "aspectType": "explicit",
+        "start": 4,
+        "end": 8
+      }
+    ]
+  },
+  {
+    "id": "E087",
+    "group": "ambiguous_context",
+    "review": "The chicken was greasy and tasteless.",
+    "expected_aspects": [
+      {
+        "target": "chicken",
+        "category": "Food",
+        "subcategory": "Menu Items",
+        "sentiment": "negative",
+        "aspectType": "explicit",
+        "start": 4,
+        "end": 11
+      }
+    ]
+  },
+  {
+    "id": "E088",
+    "group": "ambiguous_context",
+    "review": "The service was slow and unfriendly.",
+    "expected_aspects": [
+      {
+        "target": "service",
+        "category": "Service",
+        "subcategory": "General",
+        "sentiment": "negative",
+        "aspectType": "explicit",
+        "start": 4,
+        "end": 11
+      }
+    ]
+  },
+  {
+    "id": "E089",
+    "group": "ambiguous_context",
+    "review": "The atmosphere was noisy and cramped.",
+    "expected_aspects": [
+      {
+        "target": "atmosphere",
+        "category": "Ambience",
+        "subcategory": "Atmosphere",
+        "sentiment": "negative",
+        "aspectType": "explicit",
+        "start": 4,
+        "end": 14
+      }
+    ]
+  },
+  {
+    "id": "E090",
+    "group": "ambiguous_context",
+    "review": "The meal was burnt and stale.",
+    "expected_aspects": [
+      {
+        "target": "meal",
+        "category": "Food",
+        "subcategory": "General",
+        "sentiment": "negative",
+        "aspectType": "explicit",
+        "start": 4,
+        "end": 8
+      }
+    ]
+  },
+  {
+    "id": "E091",
+    "group": "no_aspect",
+    "review": "I visited this place yesterday.",
+    "expected_aspects": []
+  },
+  {
+    "id": "E092",
+    "group": "no_aspect",
+    "review": "We came here on Saturday.",
+    "expected_aspects": []
+  },
+  {
+    "id": "E093",
+    "group": "no_aspect",
+    "review": "I will remember this experience.",
+    "expected_aspects": []
+  },
+  {
+    "id": "E094",
+    "group": "no_aspect",
+    "review": "My friend recommended this place.",
+    "expected_aspects": []
+  },
+  {
+    "id": "E095",
+    "group": "no_aspect",
+    "review": "I took several photographs.",
+    "expected_aspects": []
+  },
+  {
+    "id": "E096",
+    "group": "no_aspect",
+    "review": "This was our first visit.",
+    "expected_aspects": []
+  },
+  {
+    "id": "E097",
+    "group": "no_aspect",
+    "review": "We celebrated our anniversary here.",
+    "expected_aspects": []
+  },
+  {
+    "id": "E098",
+    "group": "no_aspect",
+    "review": "My phone was barely warm after charging.",
+    "expected_aspects": []
+  },
+  {
+    "id": "E099",
+    "group": "no_aspect",
+    "review": "We waited for 20 minutes at the bus stop.",
+    "expected_aspects": []
+  },
+  {
+    "id": "E100",
+    "group": "no_aspect",
+    "review": "The chicken crossed the road outside.",
+    "expected_aspects": []
+  }
+]

@@ -15,6 +15,13 @@ from schemas.analysis import (
     AnalyzeResponse,
 )
 
+from core.bulk_analysis_service import analyze_bulk
+
+from schemas.analysis import (
+    BulkAnalyzeRequest,
+    BulkAnalyzeResponse,
+)
+
 router = APIRouter(
     prefix="/api",
     tags=["Analysis"],
@@ -69,3 +76,15 @@ def analyze(request: AnalyzeRequest):
             status_code=422,
             detail=str(error),
         ) from error
+
+@router.post(
+    "/analyze/bulk",
+    response_model=BulkAnalyzeResponse,
+)
+def bulk_analyze(
+    request: BulkAnalyzeRequest,
+):
+
+    return analyze_bulk(
+        reviews=request.reviews
+    )

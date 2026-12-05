@@ -1,0 +1,119 @@
+{
+    "Food": {
+        "Temperature": [
+            "cold",
+            "lukewarm",
+            "too hot",
+            "served cold",
+            "not hot",
+            "room temperature"
+        ],
+        "Taste": [
+            "delicious",
+            "tasty",
+            "bland",
+            "salty",
+            "sweet",
+            "bitter",
+            "flavorless",
+            "flavorful",
+            "tasteless"
+        ],
+        "Quality": [
+            "undercooked",
+            "overcooked",
+            "burnt",
+            "raw",
+            "poor quality",
+            "high quality",
+            "soggy",
+            "greasy"
+        ],
+        "Freshness": [
+            "fresh",
+            "stale",
+            "spoiled",
+            "rotten",
+            "not fresh"
+        ],
+        "Portion Size": [
+            "small portion",
+            "large portion",
+            "tiny portion",
+            "too little",
+            "generous portion"
+        ]
+    },
+    "Service": {
+        "Staff Attitude": [
+            "friendly",
+            "rude",
+            "helpful",
+            "polite",
+            "unfriendly",
+            "professional",
+            "attentive",
+            "disrespectful"
+        ],
+        "Waiting Time": [
+            "slow",
+            "quick",
+            "fast",
+            "long wait",
+            "waiting",
+            "took forever",
+            "delayed"
+        ],
+        "Order Accuracy": [
+            "wrong order",
+            "incorrect order",
+            "missing item",
+            "forgot my order"
+        ]
+    },
+    "Price": {
+        "Affordability": [
+            "expensive",
+            "cheap",
+            "overpriced",
+            "affordable",
+            "reasonable"
+        ],
+        "Value for Money": [
+            "worth it",
+            "not worth",
+            "good value",
+            "waste of money",
+            "worth the price"
+        ]
+    },
+    "Ambience": {
+        "Noise Level": [
+            "noisy",
+            "loud",
+            "quiet",
+            "peaceful",
+            "too much noise"
+        ],
+        "Cleanliness": [
+            "dirty",
+            "clean",
+            "dusty",
+            "filthy",
+            "messy"
+        ],
+        "Comfort": [
+            "comfortable",
+            "uncomfortable",
+            "crowded",
+            "cramped",
+            "spacious"
+        ],
+        "Decoration": [
+            "beautiful",
+            "well decorated",
+            "modern",
+            "outdated"
+        ]
+    }
+}

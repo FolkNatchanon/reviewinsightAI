@@ -1,0 +1,67 @@
+{
+    "Service": {
+        "Waiting Time": [
+            "\\bwaited\\s+(?:for\\s+)?\\d+\\s*(?:minutes?|hours?)\\b",
+            "\\bwaited\\s+(?:for\\s+)?(?:a long time|forever|ages)\\b",
+            "\\btook\\s+(?:forever|ages|an eternity)\\b",
+            "\\barrived\\s+(?:very\\s+)?(?:quickly|late)\\b"
+        ],
+        "Order Accuracy": [
+            "\\bforgot\\s+(?:my|our)\\s+order\\b",
+            "\\bmissing\\s+(?:an?|some)\\s+items?\\b",
+            "\\breceived\\s+the\\s+wrong\\s+(?:dish|meal|item)\\b"
+        ]
+    },
+    "Food": {
+        "Taste": [
+            "\\bevery bite was delicious\\b",
+            "\\bmelted in (?:my|our) mouth\\b",
+            "\\btoo salty\\b",
+            "\\btoo bland\\b",
+            "\\blacked flavor\\b"
+        ],
+        "Quality": [
+            "\\bdifficult to chew\\b",
+            "\\btoo tough to eat\\b",
+            "\\bnot fully cooked\\b",
+            "\\bcooked to perfection\\b"
+        ],
+        "Temperature": [
+            "\\bserved cold\\b",
+            "\\bserved lukewarm\\b",
+            "\\bbarely warm\\b"
+        ],
+        "Portion Size": [
+            "\\bnot enough to eat\\b",
+            "\\bnot enough for (?:one person|an adult)\\b",
+            "\\bstill hungry after eating\\b",
+            "\\bcould barely finish (?:it|everything)\\b"
+        ]
+    },
+    "Price": {
+        "Affordability": [
+            "\\bcost (?:me|us) a fortune\\b",
+            "\\bbroke the bank\\b",
+            "\\bway too expensive\\b",
+            "\\bvery affordable\\b"
+        ],
+        "Value for Money": [
+            "\\bworth every penny\\b",
+            "\\bnot worth the money\\b",
+            "\\bwaste of money\\b",
+            "\\bworth what (?:I|we) paid\\b"
+        ]
+    },
+    "Ambience": {
+        "Noise Level": [
+            "\\b(?:could barely|could not|couldn't) hear each other\\b",
+            "\\bhard to have a conversation\\b",
+            "\\btoo loud to talk\\b"
+        ],
+        "Comfort": [
+            "\\bnowhere to sit\\b",
+            "\\bnot enough room to move\\b",
+            "\\bfelt very cramped\\b"
+        ]
+    }
+}

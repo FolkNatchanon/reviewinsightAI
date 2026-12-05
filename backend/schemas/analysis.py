@@ -6,6 +6,21 @@ from pydantic import BaseModel, Field, model_validator
 Sentiment = Literal["positive", "neutral", "negative"]
 
 
+AspectType = Literal[
+    "explicit",
+    "implicit"
+]
+
+CategorizationMethod = Literal[
+    "dictionary",
+    "context_rule",
+    "semantic",
+    "implicit_pattern",
+    "dictionary_fallback",
+    "ambiguous_fallback"
+]
+
+
 class PredictRequest(BaseModel):
     review: str = Field(
         min_length=1,
@@ -66,17 +81,24 @@ class AnalyzeRequest(BaseModel):
 class AspectResult(BaseModel):
 
     id: str
+
     target: str
 
     start: int
+
     end: int
 
     category: str
+
     subcategory: str
+
+    aspectType: AspectType
+
+    categorizationMethod: CategorizationMethod
 
     sentiment: Sentiment
 
-    confidence: float = Field(ge=0, le=1)
+    confidence: float
 
     probabilities: dict[Sentiment, float]
 
@@ -90,15 +112,73 @@ class AnalysisSummary(BaseModel):
 
 
 class AnalyzeResponse(BaseModel):
-
     id: str
     review: str
-
     status: Literal["analyzed", "no_aspects"]
-
     aspects: list[AspectResult]
-
     summary: AnalysisSummary
+    analyzedAt: str
+    processingTimeMs: float
+
+
+class BulkReviewItem(BaseModel):
+    rowNumber: int = Field(ge=1)
+    review: str
+
+
+class BulkAnalyzeRequest(BaseModel):
+    reviews: list[BulkReviewItem] = Field(
+        min_length=1,
+        max_length=20,
+    )
+
+
+class BulkAnalysisError(BaseModel):
+
+    rowNumber: int
+
+    review: str
+
+    error: str
+
+
+class BulkAnalysisItem(BaseModel):
+
+    rowNumber: int
+
+    result: AnalyzeResponse
+
+
+class BulkAnalysisSummary(BaseModel):
+
+    totalReviews: int
+
+    successfulReviews: int
+
+    failedReviews: int
+
+    analyzedReviews: int
+
+    unmatchedReviews: int
+
+    totalAspects: int
+
+    positive: int
+
+    neutral: int
+
+    negative: int
+
+
+class BulkAnalyzeResponse(BaseModel):
+
+    id: str
+
+    results: list[BulkAnalysisItem]
+
+    errors: list[BulkAnalysisError]
+
+    summary: BulkAnalysisSummary
 
     analyzedAt: str
 

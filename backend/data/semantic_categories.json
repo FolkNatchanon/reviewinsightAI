@@ -1,0 +1,141 @@
+{
+    "Food": {
+        "Temperature": [
+            "The food was served cold.",
+            "The meal was not warm enough.",
+            "The dish was extremely hot.",
+            "The food had an unpleasant temperature.",
+            "The meal was freezing."
+        ],
+        "Taste": [
+            "The food tasted delicious.",
+            "The dish had an unpleasant flavor.",
+            "The meal was bland and tasteless.",
+            "The food was perfectly seasoned.",
+            "The dish had a wonderful taste."
+        ],
+        "Quality": [
+            "The food was poorly prepared.",
+            "The meat was tough and rubbery.",
+            "The chicken was undercooked.",
+            "The food was burnt.",
+            "The ingredients were of poor quality."
+        ],
+        "Freshness": [
+            "The ingredients were fresh.",
+            "The food tasted stale.",
+            "The vegetables were not fresh.",
+            "The ingredients seemed spoiled.",
+            "The meal was made with fresh ingredients."
+        ],
+        "Portion Size": [
+            "The serving size was too small.",
+            "The amount of food was insufficient.",
+            "The portions were generous.",
+            "There was not enough food.",
+            "The meal came in a large portion."
+        ],
+        "General": [
+            "The food was amazing.",
+            "The meal was wonderful.",
+            "The food was excellent.",
+            "The food was good.",
+            "The food was bad.",
+            "The meal was disappointing.",
+            "I enjoyed the food.",
+            "I did not like the food."
+        ]
+    },
+    "Service": {
+        "Staff Attitude": [
+            "The employees were rude.",
+            "The waiter was very welcoming.",
+            "The staff treated customers poorly.",
+            "The employees were helpful and attentive.",
+            "The staff were disrespectful."
+        ],
+        "Waiting Time": [
+            "The service took too long.",
+            "Customers had to wait for a long time.",
+            "The service was extremely sluggish.",
+            "The food arrived very quickly.",
+            "The order was delayed."
+        ],
+        "Order Accuracy": [
+            "The restaurant delivered the wrong order.",
+            "Some items were missing from the order.",
+            "The waiter forgot what we ordered.",
+            "The order was prepared incorrectly.",
+            "We received exactly what we ordered."
+        ],
+        "General": [
+            "The service was excellent.",
+            "The service was amazing.",
+            "The service was good.",
+            "The service was terrible.",
+            "The service was disappointing.",
+            "I was satisfied with the service.",
+            "I did not like the service."
+        ]
+    },
+    "Price": {
+        "Affordability": [
+            "The prices were too expensive.",
+            "The restaurant was affordable.",
+            "The meal cost too much money.",
+            "The prices were reasonable.",
+            "The restaurant charged excessive prices."
+        ],
+        "Value for Money": [
+            "The meal was worth the money.",
+            "The experience was a waste of money.",
+            "The quality did not justify the price.",
+            "The restaurant offered excellent value.",
+            "The meal was not worth what we paid."
+        ],
+        "General": [
+            "I have mixed feelings about the prices.",
+            "The pricing was okay.",
+            "I have no complaints about the pricing.",
+            "The prices were average."
+        ]
+    },
+    "Ambience": {
+        "Noise Level": [
+            "The restaurant was extremely noisy.",
+            "The music was deafening.",
+            "The environment was quiet and peaceful.",
+            "The noise made conversation difficult.",
+            "The restaurant was too loud."
+        ],
+        "Cleanliness": [
+            "The restaurant was filthy.",
+            "The dining area was spotless.",
+            "The tables were covered in dirt.",
+            "The restaurant was very clean.",
+            "The surroundings were unhygienic."
+        ],
+        "Comfort": [
+            "The seating was uncomfortable.",
+            "The restaurant felt cramped.",
+            "The dining area was spacious.",
+            "The chairs were comfortable.",
+            "The restaurant was overcrowded."
+        ],
+        "Decoration": [
+            "The interior design was beautiful.",
+            "The restaurant looked outdated.",
+            "The decorations were impressive.",
+            "The interior was stylish and modern.",
+            "The restaurant had unattractive decor."
+        ],
+        "Atmosphere": [
+            "The atmosphere was amazing.",
+            "The ambience was wonderful.",
+            "The atmosphere was good.",
+            "The atmosphere was terrible.",
+            "I enjoyed the atmosphere.",
+            "The ambience was disappointing."
+        ]
+    }
+}

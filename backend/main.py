@@ -12,19 +12,37 @@ from core.model_loader import (
 
 from routers.analysis import router as analysis_router
 
+from core.semantic_model import load_semantic_model
+
+from core.semantic_categorizer import build_semantic_index
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
 
-    print("Starting ReviewInsight AI Backend...")
+    print("=" * 60)
+    print("Starting ReviewInsight AI Backend")
+    print("=" * 60)
+
+    print("Loading DistilBERT Sentiment Model...")
 
     load_model()
 
-    print("AI Model is ready")
+    print("Loading MiniLM Semantic Model...")
+
+    load_semantic_model()
+
+    print("Building Semantic Category Index...")
+
+    build_semantic_index()
+
+    print("=" * 60)
+    print("All AI Models Ready")
+    print("=" * 60)
 
     yield
 
-    print("Shutting down ReviewInsight AI Backend...")
+    print("ReviewInsight AI Backend shutting down...")
 
 
 app = FastAPI(

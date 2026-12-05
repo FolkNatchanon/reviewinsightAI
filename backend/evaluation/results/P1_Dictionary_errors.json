@@ -1,0 +1,1850 @@
+[
+  {
+    "id": "E001",
+    "group": "explicit_single",
+    "review": "The soup was excessively salty.",
+    "error_type": [
+      "subcategory"
+    ],
+    "expected": {
+      "target": "soup",
+      "category": "Food",
+      "subcategory": "Taste",
+      "sentiment": "negative",
+      "aspectType": "explicit",
+      "start": 4,
+      "end": 8
+    },
+    "predicted": {
+      "target": "soup",
+      "start": 4,
+      "end": 8,
+      "category": "Food",
+      "subcategory": "Menu Items",
+      "aspectType": "explicit",
+      "categorizationMethod": "dictionary",
+      "sentiment": "negative",
+      "confidence": 0.9332440495491028,
+      "probabilities": {
+        "negative": 0.9332440495491028,
+        "neutral": 0.03408036753535271,
+        "positive": 0.03267548233270645
+      }
+    }
+  },
+  {
+    "id": "E002",
+    "group": "explicit_single",
+    "review": "The burger was cooked perfectly.",
+    "error_type": [
+      "subcategory"
+    ],
+    "expected": {
+      "target": "burger",
+      "category": "Food",
+      "subcategory": "Quality",
+      "sentiment": "positive",
+      "aspectType": "explicit",
+      "start": 4,
+      "end": 10
+    },
+    "predicted": {
+      "target": "burger",
+      "start": 4,
+      "end": 10,
+      "category": "Food",
+      "subcategory": "Menu Items",
+      "aspectType": "explicit",
+      "categorizationMethod": "dictionary",
+      "sentiment": "positive",
+      "confidence": 0.9802592992782593,
+      "probabilities": {
+        "negative": 0.0074590654112398624,
+        "neutral": 0.012281704694032669,
+        "positive": 0.9802592992782593
+      }
+    }
+  },
+  {
+    "id": "E005",
+    "group": "explicit_single",
+    "review": "The atmosphere was peaceful.",
+    "error_type": [
+      "subcategory"
+    ],
+    "expected": {
+      "target": "atmosphere",
+      "category": "Ambience",
+      "subcategory": "Noise Level",
+      "sentiment": "positive",
+      "aspectType": "explicit",
+      "start": 4,
+      "end": 14
+    },
+    "predicted": {
+      "target": "atmosphere",
+      "start": 4,
+      "end": 14,
+      "category": "Ambience",
+      "subcategory": "Atmosphere",
+      "aspectType": "explicit",
+      "categorizationMethod": "dictionary",
+      "sentiment": "positive",
+      "confidence": 0.9798319935798645,
+      "probabilities": {
+        "negative": 0.008913982659578323,
+        "neutral": 0.011254062876105309,
+        "positive": 0.9798319935798645
+      }
+    }
+  },
+  {
+    "id": "E008",
+    "group": "explicit_single",
+    "review": "The chicken was completely raw.",
+    "error_type": [
+      "subcategory",
+      "sentiment"
+    ],
+    "expected": {
+      "target": "chicken",
+      "category": "Food",
+      "subcategory": "Quality",
+      "sentiment": "negative",
+      "aspectType": "explicit",
+      "start": 4,
+      "end": 11
+    },
+    "predicted": {
+      "target": "chicken",
+      "start": 4,
+      "end": 11,
+      "category": "Food",
+      "subcategory": "Menu Items",
+      "aspectType": "explicit",
+      "categorizationMethod": "dictionary",
+      "sentiment": "positive",
+      "confidence": 0.9158198833465576,
+      "probabilities": {
+        "negative": 0.026659362018108368,
+        "neutral": 0.05752074718475342,
+        "positive": 0.9158198833465576
+      }
+    }
+  },
+  {
+    "id": "E009",
+    "group": "explicit_single",
+    "review": "The pasta was bland.",
+    "error_type": [
+      "subcategory"
+    ],
+    "expected": {
+      "target": "pasta",
+      "category": "Food",
+      "subcategory": "Taste",
+      "sentiment": "negative",
+      "aspectType": "explicit",
+      "start": 4,
+      "end": 9
+    },
+    "predicted": {
+      "target": "pasta",
+      "start": 4,
+      "end": 9,
+      "category": "Food",
+      "subcategory": "Menu Items",
+      "aspectType": "explicit",
+      "categorizationMethod": "dictionary",
+      "sentiment": "negative",
+      "confidence": 0.8721537590026855,
+      "probabilities": {
+        "negative": 0.8721537590026855,
+        "neutral": 0.08296626806259155,
+        "positive": 0.04487987980246544
+      }
+    }
+  },
+  {
+    "id": "E010",
+    "group": "explicit_single",
+    "review": "The service was incredibly fast.",
+    "error_type": [
+      "subcategory"
+    ],
+    "expected": {
+      "target": "service",
+      "category": "Service",
+      "subcategory": "Waiting Time",
+      "sentiment": "positive",
+      "aspectType": "explicit",
+      "start": 4,
+      "end": 11
+    },
+    "predicted": {
+      "target": "service",
+      "start": 4,
+      "end": 11,
+      "category": "Service",
+      "subcategory": "General",
+      "aspectType": "explicit",
+      "categorizationMethod": "dictionary",
+      "sentiment": "positive",
+      "confidence": 0.970395028591156,
+      "probabilities": {
+        "negative": 0.012998625636100769,
+        "neutral": 0.016606347635388374,
+        "positive": 0.970395028591156
+      }
+    }
+  },
+  {
+    "id": "E014",
+    "group": "explicit_single",
+    "review": "The salad contained fresh vegetables.",
+    "error_type": [
+      "subcategory"
+    ],
+    "expected": {
+      "target": "salad",
+      "category": "Food",
+      "subcategory": "Freshness",
+      "sentiment": "positive",
+      "aspectType": "explicit",
+      "start": 4,
+      "end": 9
+    },
+    "predicted": {
+      "target": "salad",
+      "start": 4,
+      "end": 9,
+      "category": "Food",
+      "subcategory": "Menu Items",
+      "aspectType": "explicit",
+      "categorizationMethod": "dictionary",
+      "sentiment": "positive",
+      "confidence": 0.9721866846084595,
+      "probabilities": {
+        "negative": 0.00746626453474164,
+        "neutral": 0.02034711092710495,
+        "positive": 0.9721866846084595
+      }
+    }
+  },
+  {
+    "id": "E017",
+    "group": "explicit_single",
+    "review": "The menu is available in English.",
+    "error_type": [
+      "sentiment"
+    ],
+    "expected": {
+      "target": "menu",
+      "category": "Food",
+      "subcategory": "Menu Variety",
+      "sentiment": "neutral",
+      "aspectType": "explicit",
+      "start": 4,
+      "end": 8
+    },
+    "predicted": {
+      "target": "menu",
+      "start": 4,
+      "end": 8,
+      "category": "Food",
+      "subcategory": "Menu Variety",
+      "aspectType": "explicit",
+      "categorizationMethod": "dictionary",
+      "sentiment": "positive",
+      "confidence": 0.8509663939476013,
+      "probabilities": {
+        "negative": 0.020107807591557503,
+        "neutral": 0.12892575562000275,
+        "positive": 0.8509663939476013
+      }
+    }
+  },
+  {
+    "id": "E019",
+    "group": "explicit_single",
+    "review": "The location is on the second floor.",
+    "error_type": [
+      "false_positive"
+    ],
+    "predicted": {
+      "target": "floor",
+      "start": 30,
+      "end": 35,
+      "category": "Ambience",
+      "subcategory": "Cleanliness",
+      "aspectType": "explicit",
+      "categorizationMethod": "dictionary",
+      "sentiment": "neutral",
+      "confidence": 0.5356912016868591,
+      "probabilities": {
+        "negative": 0.20411387085914612,
+        "neutral": 0.5356912016868591,
+        "positive": 0.26019495725631714
+      }
+    }
+  },
+  {
+    "id": "E020",
+    "group": "explicit_single",
+    "review": "The coffee was lukewarm.",
+    "error_type": [
+      "subcategory",
+      "sentiment"
+    ],
+    "expected": {
+      "target": "coffee",
+      "category": "Food",
+      "subcategory": "Temperature",
+      "sentiment": "negative",
+      "aspectType": "explicit",
+      "start": 4,
+      "end": 10
+    },
+    "predicted": {
+      "target": "coffee",
+      "start": 4,
+      "end": 10,
+      "category": "Food",
+      "subcategory": "Menu Items",
+      "aspectType": "explicit",
+      "categorizationMethod": "dictionary",
+      "sentiment": "neutral",
+      "confidence": 0.5101878643035889,
+      "probabilities": {
+        "negative": 0.2498239129781723,
+        "neutral": 0.5101878643035889,
+        "positive": 0.23998822271823883
+      }
+    }
+  },
+  {
+    "id": "E021",
+    "group": "explicit_multiple",
+    "review": "The pizza was tasty and the staff were helpful.",
+    "error_type": [
+      "subcategory"
+    ],
+    "expected": {
+      "target": "pizza",
+      "category": "Food",
+      "subcategory": "Taste",
+      "sentiment": "positive",
+      "aspectType": "explicit",
+      "start": 4,
+      "end": 9
+    },
+    "predicted": {
+      "target": "pizza",
+      "start": 4,
+      "end": 9,
+      "category": "Food",
+      "subcategory": "Menu Items",
+      "aspectType": "explicit",
+      "categorizationMethod": "dictionary",
+      "sentiment": "positive",
+      "confidence": 0.9815160036087036,
+      "probabilities": {
+        "negative": 0.007882890291512012,
+        "neutral": 0.010601085610687733,
+        "positive": 0.9815160036087036
+      }
+    }
+  },
+  {
+    "id": "E022",
+    "group": "explicit_multiple",
+    "review": "The steak was burnt and the prices were expensive.",
+    "error_type": [
+      "subcategory"
+    ],
+    "expected": {
+      "target": "steak",
+      "category": "Food",
+      "subcategory": "Quality",
+      "sentiment": "negative",
+      "aspectType": "explicit",
+      "start": 4,
+      "end": 9
+    },
+    "predicted": {
+      "target": "steak",
+      "start": 4,
+      "end": 9,
+      "category": "Food",
+      "subcategory": "Menu Items",
+      "aspectType": "explicit",
+      "categorizationMethod": "dictionary",
+      "sentiment": "negative",
+      "confidence": 0.8813789486885071,
+      "probabilities": {
+        "negative": 0.8813789486885071,
+        "neutral": 0.08750747889280319,
+        "positive": 0.031113499775528908
+      }
+    }
+  },
+  {
+    "id": "E023",
+    "group": "explicit_multiple",
+    "review": "The service was quick and the seating was comfortable.",
+    "error_type": [
+      "subcategory"
+    ],
+    "expected": {
+      "target": "service",
+      "category": "Service",
+      "subcategory": "Waiting Time",
+      "sentiment": "positive",
+      "aspectType": "explicit",
+      "start": 4,
+      "end": 11
+    },
+    "predicted": {
+      "target": "service",
+      "start": 4,
+      "end": 11,
+      "category": "Service",
+      "subcategory": "General",
+      "aspectType": "explicit",
+      "categorizationMethod": "dictionary",
+      "sentiment": "positive",
+      "confidence": 0.9716346859931946,
+      "probabilities": {
+        "negative": 0.009478134103119373,
+        "neutral": 0.018887190148234367,
+        "positive": 0.9716346859931946
+      }
+    }
+  },
+  {
+    "id": "E024",
+    "group": "explicit_multiple",
+    "review": "The soup was cold and the restroom was filthy.",
+    "error_type": [
+      "subcategory"
+    ],
+    "expected": {
+      "target": "soup",
+      "category": "Food",
+      "subcategory": "Temperature",
+      "sentiment": "negative",
+      "aspectType": "explicit",
+      "start": 4,
+      "end": 8
+    },
+    "predicted": {
+      "target": "soup",
+      "start": 4,
+      "end": 8,
+      "category": "Food",
+      "subcategory": "Menu Items",
+      "aspectType": "explicit",
+      "categorizationMethod": "dictionary",
+      "sentiment": "negative",
+      "confidence": 0.9283985495567322,
+      "probabilities": {
+        "negative": 0.9283985495567322,
+        "neutral": 0.051135528832674026,
+        "positive": 0.020465850830078125
+      }
+    }
+  },
+  {
+    "id": "E026",
+    "group": "explicit_multiple",
+    "review": "The pasta was greasy and the service was slow.",
+    "error_type": [
+      "subcategory"
+    ],
+    "expected": {
+      "target": "pasta",
+      "category": "Food",
+      "subcategory": "Quality",
+      "sentiment": "negative",
+      "aspectType": "explicit",
+      "start": 4,
+      "end": 9
+    },
+    "predicted": {
+      "target": "pasta",
+      "start": 4,
+      "end": 9,
+      "category": "Food",
+      "subcategory": "Menu Items",
+      "aspectType": "explicit",
+      "categorizationMethod": "dictionary",
+      "sentiment": "negative",
+      "confidence": 0.9179120063781738,
+      "probabilities": {
+        "negative": 0.9179120063781738,
+        "neutral": 0.05879279971122742,
+        "positive": 0.0232952069491148
+      }
+    }
+  },
+  {
+    "id": "E026",
+    "group": "explicit_multiple",
+    "review": "The pasta was greasy and the service was slow.",
+    "error_type": [
+      "subcategory"
+    ],
+    "expected": {
+      "target": "service",
+      "category": "Service",
+      "subcategory": "Waiting Time",
+      "sentiment": "negative",
+      "aspectType": "explicit",
+      "start": 29,
+      "end": 36
+    },
+    "predicted": {
+      "target": "service",
+      "start": 29,
+      "end": 36,
+      "category": "Service",
+      "subcategory": "General",
+      "aspectType": "explicit",
+      "categorizationMethod": "dictionary",
+      "sentiment": "negative",
+      "confidence": 0.9255478978157043,
+      "probabilities": {
+        "negative": 0.9255478978157043,
+        "neutral": 0.05345606431365013,
+        "positive": 0.020995967090129852
+      }
+    }
+  },
+  {
+    "id": "E028",
+    "group": "explicit_multiple",
+    "review": "The dessert was delicious and the price was reasonable.",
+    "error_type": [
+      "subcategory"
+    ],
+    "expected": {
+      "target": "dessert",
+      "category": "Food",
+      "subcategory": "Taste",
+      "sentiment": "positive",
+      "aspectType": "explicit",
+      "start": 4,
+      "end": 11
+    },
+    "predicted": {
+      "target": "dessert",
+      "start": 4,
+      "end": 11,
+      "category": "Food",
+      "subcategory": "Menu Items",
+      "aspectType": "explicit",
+      "categorizationMethod": "dictionary",
+      "sentiment": "positive",
+      "confidence": 0.984420120716095,
+      "probabilities": {
+        "negative": 0.00678366469219327,
+        "neutral": 0.00879622995853424,
+        "positive": 0.984420120716095
+      }
+    }
+  },
+  {
+    "id": "E029",
+    "group": "explicit_multiple",
+    "review": "The chicken was undercooked and the atmosphere was noisy.",
+    "error_type": [
+      "subcategory"
+    ],
+    "expected": {
+      "target": "chicken",
+      "category": "Food",
+      "subcategory": "Quality",
+      "sentiment": "negative",
+      "aspectType": "explicit",
+      "start": 4,
+      "end": 11
+    },
+    "predicted": {
+      "target": "chicken",
+      "start": 4,
+      "end": 11,
+      "category": "Food",
+      "subcategory": "Menu Items",
+      "aspectType": "explicit",
+      "categorizationMethod": "dictionary",
+      "sentiment": "negative",
+      "confidence": 0.9315223097801208,
+      "probabilities": {
+        "negative": 0.9315223097801208,
+        "neutral": 0.05297228321433067,
+        "positive": 0.01550536509603262
+      }
+    }
+  },
+  {
+    "id": "E029",
+    "group": "explicit_multiple",
+    "review": "The chicken was undercooked and the atmosphere was noisy.",
+    "error_type": [
+      "subcategory"
+    ],
+    "expected": {
+      "target": "atmosphere",
+      "category": "Ambience",
+      "subcategory": "Noise Level",
+      "sentiment": "negative",
+      "aspectType": "explicit",
+      "start": 36,
+      "end": 46
+    },
+    "predicted": {
+      "target": "atmosphere",
+      "start": 36,
+      "end": 46,
+      "category": "Ambience",
+      "subcategory": "Atmosphere",
+      "aspectType": "explicit",
+      "categorizationMethod": "dictionary",
+      "sentiment": "negative",
+      "confidence": 0.9166342616081238,
+      "probabilities": {
+        "negative": 0.9166342616081238,
+        "neutral": 0.05677561089396477,
+        "positive": 0.026590071618556976
+      }
+    }
+  },
+  {
+    "id": "E031",
+    "group": "explicit_multiple",
+    "review": "The rice was fresh and the employees were attentive.",
+    "error_type": [
+      "subcategory"
+    ],
+    "expected": {
+      "target": "rice",
+      "category": "Food",
+      "subcategory": "Freshness",
+      "sentiment": "positive",
+      "aspectType": "explicit",
+      "start": 4,
+      "end": 8
+    },
+    "predicted": {
+      "target": "rice",
+      "start": 4,
+      "end": 8,
+      "category": "Food",
+      "subcategory": "Menu Items",
+      "aspectType": "explicit",
+      "categorizationMethod": "dictionary",
+      "sentiment": "positive",
+      "confidence": 0.9824060201644897,
+      "probabilities": {
+        "negative": 0.006570186000317335,
+        "neutral": 0.011023813858628273,
+        "positive": 0.9824060201644897
+      }
+    }
+  },
+  {
+    "id": "E033",
+    "group": "explicit_multiple",
+    "review": "The soup was hot and the waiter was professional.",
+    "error_type": [
+      "subcategory"
+    ],
+    "expected": {
+      "target": "soup",
+      "category": "Food",
+      "subcategory": "Temperature",
+      "sentiment": "positive",
+      "aspectType": "explicit",
+      "start": 4,
+      "end": 8
+    },
+    "predicted": {
+      "target": "soup",
+      "start": 4,
+      "end": 8,
+      "category": "Food",
+      "subcategory": "Menu Items",
+      "aspectType": "explicit",
+      "categorizationMethod": "dictionary",
+      "sentiment": "positive",
+      "confidence": 0.9768801927566528,
+      "probabilities": {
+        "negative": 0.009258913807570934,
+        "neutral": 0.013860875740647316,
+        "positive": 0.9768801927566528
+      }
+    }
+  },
+  {
+    "id": "E035",
+    "group": "explicit_multiple",
+    "review": "The burger was delicious and the interior was modern.",
+    "error_type": [
+      "subcategory"
+    ],
+    "expected": {
+      "target": "burger",
+      "category": "Food",
+      "subcategory": "Taste",
+      "sentiment": "positive",
+      "aspectType": "explicit",
+      "start": 4,
+      "end": 10
+    },
+    "predicted": {
+      "target": "burger",
+      "start": 4,
+      "end": 10,
+      "category": "Food",
+      "subcategory": "Menu Items",
+      "aspectType": "explicit",
+      "categorizationMethod": "dictionary",
+      "sentiment": "positive",
+      "confidence": 0.9848002195358276,
+      "probabilities": {
+        "negative": 0.006366976071149111,
+        "neutral": 0.008832777850329876,
+        "positive": 0.9848002195358276
+      }
+    }
+  },
+  {
+    "id": "E036",
+    "group": "semantic_context",
+    "review": "The steak felt like chewing leather.",
+    "error_type": [
+      "subcategory"
+    ],
+    "expected": {
+      "target": "steak",
+      "category": "Food",
+      "subcategory": "Quality",
+      "sentiment": "negative",
+      "aspectType": "explicit",
+      "start": 4,
+      "end": 9
+    },
+    "predicted": {
+      "target": "steak",
+      "start": 4,
+      "end": 9,
+      "category": "Food",
+      "subcategory": "Menu Items",
+      "aspectType": "explicit",
+      "categorizationMethod": "dictionary",
+      "sentiment": "negative",
+      "confidence": 0.7359423637390137,
+      "probabilities": {
+        "negative": 0.7359423637390137,
+        "neutral": 0.12897880375385284,
+        "positive": 0.1350787729024887
+      }
+    }
+  },
+  {
+    "id": "E037",
+    "group": "semantic_context",
+    "review": "The soup had already lost all its heat.",
+    "error_type": [
+      "subcategory"
+    ],
+    "expected": {
+      "target": "soup",
+      "category": "Food",
+      "subcategory": "Temperature",
+      "sentiment": "negative",
+      "aspectType": "explicit",
+      "start": 4,
+      "end": 8
+    },
+    "predicted": {
+      "target": "soup",
+      "start": 4,
+      "end": 8,
+      "category": "Food",
+      "subcategory": "Menu Items",
+      "aspectType": "explicit",
+      "categorizationMethod": "dictionary",
+      "sentiment": "negative",
+      "confidence": 0.8368154764175415,
+      "probabilities": {
+        "negative": 0.8368154764175415,
+        "neutral": 0.12046820670366287,
+        "positive": 0.04271635040640831
+      }
+    }
+  },
+  {
+    "id": "E038",
+    "group": "semantic_context",
+    "review": "The service seemed to take half the evening.",
+    "error_type": [
+      "subcategory",
+      "sentiment"
+    ],
+    "expected": {
+      "target": "service",
+      "category": "Service",
+      "subcategory": "Waiting Time",
+      "sentiment": "negative",
+      "aspectType": "explicit",
+      "start": 4,
+      "end": 11
+    },
+    "predicted": {
+      "target": "service",
+      "start": 4,
+      "end": 11,
+      "category": "Service",
+      "subcategory": "General",
+      "aspectType": "explicit",
+      "categorizationMethod": "dictionary",
+      "sentiment": "neutral",
+      "confidence": 0.5344988703727722,
+      "probabilities": {
+        "negative": 0.35610657930374146,
+        "neutral": 0.5344988703727722,
+        "positive": 0.1093946024775505
+      }
+    }
+  },
+  {
+    "id": "E039",
+    "group": "semantic_context",
+    "review": "The atmosphere made everyone raise their voices.",
+    "error_type": [
+      "subcategory",
+      "sentiment"
+    ],
+    "expected": {
+      "target": "atmosphere",
+      "category": "Ambience",
+      "subcategory": "Noise Level",
+      "sentiment": "negative",
+      "aspectType": "explicit",
+      "start": 4,
+      "end": 14
+    },
+    "predicted": {
+      "target": "atmosphere",
+      "start": 4,
+      "end": 14,
+      "category": "Ambience",
+      "subcategory": "Atmosphere",
+      "aspectType": "explicit",
+      "categorizationMethod": "dictionary",
+      "sentiment": "positive",
+      "confidence": 0.9212066531181335,
+      "probabilities": {
+        "negative": 0.038596104830503464,
+        "neutral": 0.04019725322723389,
+        "positive": 0.9212066531181335
+      }
+    }
+  },
+  {
+    "id": "E040",
+    "group": "semantic_context",
+    "review": "The meal could hardly satisfy a child.",
+    "error_type": [
+      "subcategory"
+    ],
+    "expected": {
+      "target": "meal",
+      "category": "Food",
+      "subcategory": "Portion Size",
+      "sentiment": "negative",
+      "aspectType": "explicit",
+      "start": 4,
+      "end": 8
+    },
+    "predicted": {
+      "target": "meal",
+      "start": 4,
+      "end": 8,
+      "category": "Food",
+      "subcategory": "General",
+      "aspectType": "explicit",
+      "categorizationMethod": "dictionary",
+      "sentiment": "negative",
+      "confidence": 0.9301369190216064,
+      "probabilities": {
+        "negative": 0.9301369190216064,
+        "neutral": 0.03772914782166481,
+        "positive": 0.03213401883840561
+      }
+    }
+  },
+  {
+    "id": "E041",
+    "group": "semantic_context",
+    "review": "The chicken had a strange rubber-like texture.",
+    "error_type": [
+      "subcategory"
+    ],
+    "expected": {
+      "target": "chicken",
+      "category": "Food",
+      "subcategory": "Quality",
+      "sentiment": "negative",
+      "aspectType": "explicit",
+      "start": 4,
+      "end": 11
+    },
+    "predicted": {
+      "target": "chicken",
+      "start": 4,
+      "end": 11,
+      "category": "Food",
+      "subcategory": "Menu Items",
+      "aspectType": "explicit",
+      "categorizationMethod": "dictionary",
+      "sentiment": "negative",
+      "confidence": 0.8426795601844788,
+      "probabilities": {
+        "negative": 0.8426795601844788,
+        "neutral": 0.07682118564844131,
+        "positive": 0.08049921691417694
+      }
+    }
+  },
+  {
+    "id": "E042",
+    "group": "semantic_context",
+    "review": "The pizza had an impressive balance of herbs.",
+    "error_type": [
+      "subcategory"
+    ],
+    "expected": {
+      "target": "pizza",
+      "category": "Food",
+      "subcategory": "Taste",
+      "sentiment": "positive",
+      "aspectType": "explicit",
+      "start": 4,
+      "end": 9
+    },
+    "predicted": {
+      "target": "pizza",
+      "start": 4,
+      "end": 9,
+      "category": "Food",
+      "subcategory": "Menu Items",
+      "aspectType": "explicit",
+      "categorizationMethod": "dictionary",
+      "sentiment": "positive",
+      "confidence": 0.9814202189445496,
+      "probabilities": {
+        "negative": 0.0075841741636395454,
+        "neutral": 0.010995598509907722,
+        "positive": 0.9814202189445496
+      }
+    }
+  },
+  {
+    "id": "E043",
+    "group": "semantic_context",
+    "review": "The service was completed in record time.",
+    "error_type": [
+      "subcategory"
+    ],
+    "expected": {
+      "target": "service",
+      "category": "Service",
+      "subcategory": "Waiting Time",
+      "sentiment": "positive",
+      "aspectType": "explicit",
+      "start": 4,
+      "end": 11
+    },
+    "predicted": {
+      "target": "service",
+      "start": 4,
+      "end": 11,
+      "category": "Service",
+      "subcategory": "General",
+      "aspectType": "explicit",
+      "categorizationMethod": "dictionary",
+      "sentiment": "positive",
+      "confidence": 0.624879002571106,
+      "probabilities": {
+        "negative": 0.058552078902721405,
+        "neutral": 0.3165689706802368,
+        "positive": 0.624879002571106
+      }
+    }
+  },
+  {
+    "id": "E044",
+    "group": "semantic_context",
+    "review": "The atmosphere felt like a library.",
+    "error_type": [
+      "subcategory",
+      "sentiment"
+    ],
+    "expected": {
+      "target": "atmosphere",
+      "category": "Ambience",
+      "subcategory": "Noise Level",
+      "sentiment": "neutral",
+      "aspectType": "explicit",
+      "start": 4,
+      "end": 14
+    },
+    "predicted": {
+      "target": "atmosphere",
+      "start": 4,
+      "end": 14,
+      "category": "Ambience",
+      "subcategory": "Atmosphere",
+      "aspectType": "explicit",
+      "categorizationMethod": "dictionary",
+      "sentiment": "positive",
+      "confidence": 0.7952581644058228,
+      "probabilities": {
+        "negative": 0.11345314979553223,
+        "neutral": 0.09128870815038681,
+        "positive": 0.7952581644058228
+      }
+    }
+  },
+  {
+    "id": "E047",
+    "group": "semantic_context",
+    "review": "The atmosphere made me feel at home.",
+    "error_type": [
+      "subcategory"
+    ],
+    "expected": {
+      "target": "atmosphere",
+      "category": "Ambience",
+      "subcategory": "Comfort",
+      "sentiment": "positive",
+      "aspectType": "explicit",
+      "start": 4,
+      "end": 14
+    },
+    "predicted": {
+      "target": "atmosphere",
+      "start": 4,
+      "end": 14,
+      "category": "Ambience",
+      "subcategory": "Atmosphere",
+      "aspectType": "explicit",
+      "categorizationMethod": "dictionary",
+      "sentiment": "positive",
+      "confidence": 0.950170636177063,
+      "probabilities": {
+        "negative": 0.02555181086063385,
+        "neutral": 0.024277586489915848,
+        "positive": 0.950170636177063
+      }
+    }
+  },
+  {
+    "id": "E048",
+    "group": "semantic_context",
+    "review": "The bread seemed to have been baked days ago.",
+    "error_type": [
+      "subcategory",
+      "sentiment"
+    ],
+    "expected": {
+      "target": "bread",
+      "category": "Food",
+      "subcategory": "Freshness",
+      "sentiment": "negative",
+      "aspectType": "explicit",
+      "start": 4,
+      "end": 9
+    },
+    "predicted": {
+      "target": "bread",
+      "start": 4,
+      "end": 9,
+      "category": "Food",
+      "subcategory": "Menu Items",
+      "aspectType": "explicit",
+      "categorizationMethod": "dictionary",
+      "sentiment": "neutral",
+      "confidence": 0.49572810530662537,
+      "probabilities": {
+        "negative": 0.4446668028831482,
+        "neutral": 0.49572810530662537,
+        "positive": 0.05960501730442047
+      }
+    }
+  },
+  {
+    "id": "E049",
+    "group": "semantic_context",
+    "review": "The dessert tasted overwhelmingly of sugar.",
+    "error_type": [
+      "subcategory",
+      "sentiment"
+    ],
+    "expected": {
+      "target": "dessert",
+      "category": "Food",
+      "subcategory": "Taste",
+      "sentiment": "negative",
+      "aspectType": "explicit",
+      "start": 4,
+      "end": 11
+    },
+    "predicted": {
+      "target": "dessert",
+      "start": 4,
+      "end": 11,
+      "category": "Food",
+      "subcategory": "Menu Items",
+      "aspectType": "explicit",
+      "categorizationMethod": "dictionary",
+      "sentiment": "positive",
+      "confidence": 0.9265287518501282,
+      "probabilities": {
+        "negative": 0.034033749252557755,
+        "neutral": 0.039437469094991684,
+        "positive": 0.9265287518501282
+      }
+    }
+  },
+  {
+    "id": "E051",
+    "group": "implicit",
+    "review": "We waited for 70 minutes before anyone helped us.",
+    "error_type": [
+      "false_negative"
+    ],
+    "expected": {
+      "target": "waited for 70 minutes",
+      "category": "Service",
+      "subcategory": "Waiting Time",
+      "sentiment": "negative",
+      "aspectType": "implicit",
+      "start": 3,
+      "end": 24
+    }
+  },
+  {
+    "id": "E052",
+    "group": "implicit",
+    "review": "We waited for five minutes and that was fine.",
+    "error_type": [
+      "false_negative"
+    ],
+    "expected": {
+      "target": "waited for five minutes",
+      "category": "Service",
+      "subcategory": "Waiting Time",
+      "sentiment": "neutral",
+      "aspectType": "implicit",
+      "start": 3,
+      "end": 26
+    }
+  },
+  {
+    "id": "E053",
+    "group": "implicit",
+    "review": "It cost us a fortune for such an ordinary experience.",
+    "error_type": [
+      "sentiment"
+    ],
+    "expected": {
+      "target": "cost",
+      "category": "Price",
+      "subcategory": "Affordability",
+      "sentiment": "negative",
+      "aspectType": "explicit",
+      "start": 3,
+      "end": 7
+    },
+    "predicted": {
+      "target": "cost",
+      "start": 3,
+      "end": 7,
+      "category": "Price",
+      "subcategory": "Affordability",
+      "aspectType": "explicit",
+      "categorizationMethod": "dictionary",
+      "sentiment": "positive",
+      "confidence": 0.4913371503353119,
+      "probabilities": {
+        "negative": 0.3281759023666382,
+        "neutral": 0.18048691749572754,
+        "positive": 0.4913371503353119
+      }
+    }
+  },
+  {
+    "id": "E054",
+    "group": "implicit",
+    "review": "Definitely worth every penny we spent.",
+    "error_type": [
+      "false_negative"
+    ],
+    "expected": {
+      "target": "worth every penny",
+      "category": "Price",
+      "subcategory": "Value for Money",
+      "sentiment": "positive",
+      "aspectType": "implicit",
+      "start": 11,
+      "end": 28
+    }
+  },
+  {
+    "id": "E055",
+    "group": "implicit",
+    "review": "Everything was cooked to perfection.",
+    "error_type": [
+      "false_negative"
+    ],
+    "expected": {
+      "target": "cooked to perfection",
+      "category": "Food",
+      "subcategory": "Quality",
+      "sentiment": "positive",
+      "aspectType": "implicit",
+      "start": 15,
+      "end": 35
+    }
+  },
+  {
+    "id": "E056",
+    "group": "implicit",
+    "review": "It was too tough to eat without a knife.",
+    "error_type": [
+      "false_negative"
+    ],
+    "expected": {
+      "target": "too tough to eat",
+      "category": "Food",
+      "subcategory": "Quality",
+      "sentiment": "negative",
+      "aspectType": "implicit",
+      "start": 7,
+      "end": 23
+    }
+  },
+  {
+    "id": "E057",
+    "group": "implicit",
+    "review": "We couldn't hear each other at all.",
+    "error_type": [
+      "false_negative"
+    ],
+    "expected": {
+      "target": "couldn't hear each other",
+      "category": "Ambience",
+      "subcategory": "Noise Level",
+      "sentiment": "negative",
+      "aspectType": "implicit",
+      "start": 3,
+      "end": 27
+    }
+  },
+  {
+    "id": "E058",
+    "group": "implicit",
+    "review": "There was nowhere to sit during our visit.",
+    "error_type": [
+      "false_negative"
+    ],
+    "expected": {
+      "target": "nowhere to sit",
+      "category": "Ambience",
+      "subcategory": "Comfort",
+      "sentiment": "negative",
+      "aspectType": "implicit",
+      "start": 10,
+      "end": 24
+    }
+  },
+  {
+    "id": "E059",
+    "group": "implicit",
+    "review": "I left feeling still hungry after eating.",
+    "error_type": [
+      "false_negative"
+    ],
+    "expected": {
+      "target": "still hungry after eating",
+      "category": "Food",
+      "subcategory": "Portion Size",
+      "sentiment": "negative",
+      "aspectType": "implicit",
+      "start": 15,
+      "end": 40
+    }
+  },
+  {
+    "id": "E060",
+    "group": "implicit",
+    "review": "Everything was served lukewarm.",
+    "error_type": [
+      "false_negative"
+    ],
+    "expected": {
+      "target": "served lukewarm",
+      "category": "Food",
+      "subcategory": "Temperature",
+      "sentiment": "negative",
+      "aspectType": "implicit",
+      "start": 15,
+      "end": 30
+    }
+  },
+  {
+    "id": "E061",
+    "group": "implicit",
+    "review": "It was far too salty for me.",
+    "error_type": [
+      "false_negative"
+    ],
+    "expected": {
+      "target": "too salty",
+      "category": "Food",
+      "subcategory": "Taste",
+      "sentiment": "negative",
+      "aspectType": "implicit",
+      "start": 11,
+      "end": 20
+    }
+  },
+  {
+    "id": "E063",
+    "group": "implicit",
+    "review": "They made us stand outside for an hour.",
+    "error_type": [
+      "false_negative"
+    ],
+    "expected": {
+      "target": "stand outside for an hour",
+      "category": "Service",
+      "subcategory": "Waiting Time",
+      "sentiment": "negative",
+      "aspectType": "implicit",
+      "start": 13,
+      "end": 38
+    }
+  },
+  {
+    "id": "E064",
+    "group": "implicit",
+    "review": "We had to shout just to communicate.",
+    "error_type": [
+      "false_negative"
+    ],
+    "expected": {
+      "target": "shout just to communicate",
+      "category": "Ambience",
+      "subcategory": "Noise Level",
+      "sentiment": "negative",
+      "aspectType": "implicit",
+      "start": 10,
+      "end": 35
+    }
+  },
+  {
+    "id": "E065",
+    "group": "implicit",
+    "review": "I needed another helping to feel full.",
+    "error_type": [
+      "false_negative"
+    ],
+    "expected": {
+      "target": "needed another helping",
+      "category": "Food",
+      "subcategory": "Portion Size",
+      "sentiment": "negative",
+      "aspectType": "implicit",
+      "start": 2,
+      "end": 24
+    }
+  },
+  {
+    "id": "E066",
+    "group": "implicit",
+    "review": "My wallet was crying by the end.",
+    "error_type": [
+      "false_negative"
+    ],
+    "expected": {
+      "target": "My wallet was crying",
+      "category": "Price",
+      "subcategory": "Affordability",
+      "sentiment": "negative",
+      "aspectType": "implicit",
+      "start": 0,
+      "end": 20
+    }
+  },
+  {
+    "id": "E067",
+    "group": "implicit",
+    "review": "Nobody acknowledged us when we arrived.",
+    "error_type": [
+      "false_negative"
+    ],
+    "expected": {
+      "target": "Nobody acknowledged us",
+      "category": "Service",
+      "subcategory": "Staff Attitude",
+      "sentiment": "negative",
+      "aspectType": "implicit",
+      "start": 0,
+      "end": 22
+    }
+  },
+  {
+    "id": "E068",
+    "group": "implicit",
+    "review": "Everything arrived quickly after we sat down.",
+    "error_type": [
+      "false_negative"
+    ],
+    "expected": {
+      "target": "arrived quickly",
+      "category": "Service",
+      "subcategory": "Waiting Time",
+      "sentiment": "positive",
+      "aspectType": "implicit",
+      "start": 11,
+      "end": 26
+    }
+  },
+  {
+    "id": "E069",
+    "group": "implicit",
+    "review": "It was barely warm by the time we received it.",
+    "error_type": [
+      "false_negative"
+    ],
+    "expected": {
+      "target": "barely warm",
+      "category": "Food",
+      "subcategory": "Temperature",
+      "sentiment": "negative",
+      "aspectType": "implicit",
+      "start": 7,
+      "end": 18
+    }
+  },
+  {
+    "id": "E070",
+    "group": "implicit",
+    "review": "There was not enough room to move comfortably.",
+    "error_type": [
+      "false_negative"
+    ],
+    "expected": {
+      "target": "not enough room to move",
+      "category": "Ambience",
+      "subcategory": "Comfort",
+      "sentiment": "negative",
+      "aspectType": "implicit",
+      "start": 10,
+      "end": 33
+    }
+  },
+  {
+    "id": "E071",
+    "group": "mixed_sentiment",
+    "review": "The soup was delicious but the waiter was rude.",
+    "error_type": [
+      "subcategory"
+    ],
+    "expected": {
+      "target": "soup",
+      "category": "Food",
+      "subcategory": "Taste",
+      "sentiment": "positive",
+      "aspectType": "explicit",
+      "start": 4,
+      "end": 8
+    },
+    "predicted": {
+      "target": "soup",
+      "start": 4,
+      "end": 8,
+      "category": "Food",
+      "subcategory": "Menu Items",
+      "aspectType": "explicit",
+      "categorizationMethod": "dictionary",
+      "sentiment": "positive",
+      "confidence": 0.9799228310585022,
+      "probabilities": {
+        "negative": 0.008456545881927013,
+        "neutral": 0.011620646342635155,
+        "positive": 0.9799228310585022
+      }
+    }
+  },
+  {
+    "id": "E072",
+    "group": "mixed_sentiment",
+    "review": "The service was slow but the dessert was excellent.",
+    "error_type": [
+      "subcategory"
+    ],
+    "expected": {
+      "target": "service",
+      "category": "Service",
+      "subcategory": "Waiting Time",
+      "sentiment": "negative",
+      "aspectType": "explicit",
+      "start": 4,
+      "end": 11
+    },
+    "predicted": {
+      "target": "service",
+      "start": 4,
+      "end": 11,
+      "category": "Service",
+      "subcategory": "General",
+      "aspectType": "explicit",
+      "categorizationMethod": "dictionary",
+      "sentiment": "negative",
+      "confidence": 0.9033131003379822,
+      "probabilities": {
+        "negative": 0.9033131003379822,
+        "neutral": 0.051216475665569305,
+        "positive": 0.04547042027115822
+      }
+    }
+  },
+  {
+    "id": "E074",
+    "group": "mixed_sentiment",
+    "review": "The chicken was burnt but the atmosphere was peaceful.",
+    "error_type": [
+      "subcategory"
+    ],
+    "expected": {
+      "target": "chicken",
+      "category": "Food",
+      "subcategory": "Quality",
+      "sentiment": "negative",
+      "aspectType": "explicit",
+      "start": 4,
+      "end": 11
+    },
+    "predicted": {
+      "target": "chicken",
+      "start": 4,
+      "end": 11,
+      "category": "Food",
+      "subcategory": "Menu Items",
+      "aspectType": "explicit",
+      "categorizationMethod": "dictionary",
+      "sentiment": "negative",
+      "confidence": 0.8218209743499756,
+      "probabilities": {
+        "negative": 0.8218209743499756,
+        "neutral": 0.13533927500247955,
+        "positive": 0.042839743196964264
+      }
+    }
+  },
+  {
+    "id": "E074",
+    "group": "mixed_sentiment",
+    "review": "The chicken was burnt but the atmosphere was peaceful.",
+    "error_type": [
+      "subcategory"
+    ],
+    "expected": {
+      "target": "atmosphere",
+      "category": "Ambience",
+      "subcategory": "Noise Level",
+      "sentiment": "positive",
+      "aspectType": "explicit",
+      "start": 30,
+      "end": 40
+    },
+    "predicted": {
+      "target": "atmosphere",
+      "start": 30,
+      "end": 40,
+      "category": "Ambience",
+      "subcategory": "Atmosphere",
+      "aspectType": "explicit",
+      "categorizationMethod": "dictionary",
+      "sentiment": "positive",
+      "confidence": 0.9604501128196716,
+      "probabilities": {
+        "negative": 0.015350722707808018,
+        "neutral": 0.02419915236532688,
+        "positive": 0.9604501128196716
+      }
+    }
+  },
+  {
+    "id": "E075",
+    "group": "mixed_sentiment",
+    "review": "The pizza was tasty but the restroom was dirty.",
+    "error_type": [
+      "subcategory"
+    ],
+    "expected": {
+      "target": "pizza",
+      "category": "Food",
+      "subcategory": "Taste",
+      "sentiment": "positive",
+      "aspectType": "explicit",
+      "start": 4,
+      "end": 9
+    },
+    "predicted": {
+      "target": "pizza",
+      "start": 4,
+      "end": 9,
+      "category": "Food",
+      "subcategory": "Menu Items",
+      "aspectType": "explicit",
+      "categorizationMethod": "dictionary",
+      "sentiment": "positive",
+      "confidence": 0.9741025567054749,
+      "probabilities": {
+        "negative": 0.012249646708369255,
+        "neutral": 0.013647730462253094,
+        "positive": 0.9741025567054749
+      }
+    }
+  },
+  {
+    "id": "E077",
+    "group": "mixed_sentiment",
+    "review": "The parking was difficult but the coffee was delicious.",
+    "error_type": [
+      "subcategory"
+    ],
+    "expected": {
+      "target": "coffee",
+      "category": "Food",
+      "subcategory": "Taste",
+      "sentiment": "positive",
+      "aspectType": "explicit",
+      "start": 34,
+      "end": 40
+    },
+    "predicted": {
+      "target": "coffee",
+      "start": 34,
+      "end": 40,
+      "category": "Food",
+      "subcategory": "Menu Items",
+      "aspectType": "explicit",
+      "categorizationMethod": "dictionary",
+      "sentiment": "positive",
+      "confidence": 0.9794371724128723,
+      "probabilities": {
+        "negative": 0.00858769565820694,
+        "neutral": 0.011975198052823544,
+        "positive": 0.9794371724128723
+      }
+    }
+  },
+  {
+    "id": "E078",
+    "group": "mixed_sentiment",
+    "review": "The pasta was bland but it was worth every penny.",
+    "error_type": [
+      "subcategory"
+    ],
+    "expected": {
+      "target": "pasta",
+      "category": "Food",
+      "subcategory": "Taste",
+      "sentiment": "negative",
+      "aspectType": "explicit",
+      "start": 4,
+      "end": 9
+    },
+    "predicted": {
+      "target": "pasta",
+      "start": 4,
+      "end": 9,
+      "category": "Food",
+      "subcategory": "Menu Items",
+      "aspectType": "explicit",
+      "categorizationMethod": "dictionary",
+      "sentiment": "negative",
+      "confidence": 0.8895048499107361,
+      "probabilities": {
+        "negative": 0.8895048499107361,
+        "neutral": 0.07016380876302719,
+        "positive": 0.0403314083814621
+      }
+    }
+  },
+  {
+    "id": "E078",
+    "group": "mixed_sentiment",
+    "review": "The pasta was bland but it was worth every penny.",
+    "error_type": [
+      "false_negative"
+    ],
+    "expected": {
+      "target": "worth every penny",
+      "category": "Price",
+      "subcategory": "Value for Money",
+      "sentiment": "positive",
+      "aspectType": "implicit",
+      "start": 31,
+      "end": 48
+    }
+  },
+  {
+    "id": "E079",
+    "group": "mixed_sentiment",
+    "review": "We waited for 90 minutes but the steak was amazing.",
+    "error_type": [
+      "false_negative"
+    ],
+    "expected": {
+      "target": "waited for 90 minutes",
+      "category": "Service",
+      "subcategory": "Waiting Time",
+      "sentiment": "negative",
+      "aspectType": "implicit",
+      "start": 3,
+      "end": 24
+    }
+  },
+  {
+    "id": "E080",
+    "group": "mixed_sentiment",
+    "review": "The food was fresh but we couldn't hear each other.",
+    "error_type": [
+      "subcategory"
+    ],
+    "expected": {
+      "target": "food",
+      "category": "Food",
+      "subcategory": "Freshness",
+      "sentiment": "positive",
+      "aspectType": "explicit",
+      "start": 4,
+      "end": 8
+    },
+    "predicted": {
+      "target": "food",
+      "start": 4,
+      "end": 8,
+      "category": "Food",
+      "subcategory": "General",
+      "aspectType": "explicit",
+      "categorizationMethod": "dictionary",
+      "sentiment": "positive",
+      "confidence": 0.9697652459144592,
+      "probabilities": {
+        "negative": 0.00875325221568346,
+        "neutral": 0.021481474861502647,
+        "positive": 0.9697652459144592
+      }
+    }
+  },
+  {
+    "id": "E080",
+    "group": "mixed_sentiment",
+    "review": "The food was fresh but we couldn't hear each other.",
+    "error_type": [
+      "false_negative"
+    ],
+    "expected": {
+      "target": "couldn't hear each other",
+      "category": "Ambience",
+      "subcategory": "Noise Level",
+      "sentiment": "negative",
+      "aspectType": "implicit",
+      "start": 26,
+      "end": 50
+    }
+  },
+  {
+    "id": "E082",
+    "group": "mixed_sentiment",
+    "review": "The burger was cold but the employees were helpful.",
+    "error_type": [
+      "subcategory"
+    ],
+    "expected": {
+      "target": "burger",
+      "category": "Food",
+      "subcategory": "Temperature",
+      "sentiment": "negative",
+      "aspectType": "explicit",
+      "start": 4,
+      "end": 10
+    },
+    "predicted": {
+      "target": "burger",
+      "start": 4,
+      "end": 10,
+      "category": "Food",
+      "subcategory": "Menu Items",
+      "aspectType": "explicit",
+      "categorizationMethod": "dictionary",
+      "sentiment": "negative",
+      "confidence": 0.9369467496871948,
+      "probabilities": {
+        "negative": 0.9369467496871948,
+        "neutral": 0.036451153457164764,
+        "positive": 0.026602094992995262
+      }
+    }
+  },
+  {
+    "id": "E083",
+    "group": "mixed_sentiment",
+    "review": "The meal was excellent but there was nowhere to sit.",
+    "error_type": [
+      "false_negative"
+    ],
+    "expected": {
+      "target": "nowhere to sit",
+      "category": "Ambience",
+      "subcategory": "Comfort",
+      "sentiment": "negative",
+      "aspectType": "implicit",
+      "start": 37,
+      "end": 51
+    }
+  },
+  {
+    "id": "E100",
+    "group": "no_aspect",
+    "review": "The chicken crossed the road outside.",
+    "error_type": [
+      "false_positive"
+    ],
+    "predicted": {
+      "target": "chicken",
+      "start": 4,
+      "end": 11,
+      "category": "Food",
+      "subcategory": "Menu Items",
+      "aspectType": "explicit",
+      "categorizationMethod": "dictionary",
+      "sentiment": "negative",
+      "confidence": 0.4597635269165039,
+      "probabilities": {
+        "negative": 0.4597635269165039,
+        "neutral": 0.44757357239723206,
+        "positive": 0.09266288578510284
+      }
+    }
+  }
+]

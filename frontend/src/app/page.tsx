@@ -11,10 +11,17 @@ import { TopComplaints } from "@/components/dashboard/top-complaints";
 import { AnalysisCoverage } from "@/components/dashboard/analysis-coverage";
 import { RecentReviews } from "@/components/dashboard/recent-reviews";
 
+// Hybrid Analytics Components
+
+import { AspectDetectionStats } from "@/components/dashboard/aspect-detection-stats";
+import { AspectTypeChart } from "@/components/dashboard/aspect-type-chart";
+import { CategorizationMethodChart } from "@/components/dashboard/categorization-method-chart";
+
 import { useAnalysis } from "@/contexts/analysis-context";
 import { calculateAnalytics } from "@/lib/analytics";
 
 export default function OverviewPage() {
+
   const { results } = useAnalysis();
 
   const analytics = useMemo(
@@ -24,6 +31,7 @@ export default function OverviewPage() {
 
   return (
     <div className="space-y-6">
+
       {/* Page Header */}
 
       <PageHeader
@@ -31,29 +39,69 @@ export default function OverviewPage() {
         description="Monitor customer feedback and discover actionable insights."
       />
 
-      {/* KPI Cards */}
+      {/* Main KPI Cards */}
 
       <DashboardKpis analytics={analytics} />
 
       {/* Sentiment Charts */}
 
       <div className="grid gap-4 xl:grid-cols-2">
+
         <SentimentDistribution analytics={analytics} />
 
         <CategoryChart analytics={analytics} />
+
       </div>
 
       {/* Complaints and Coverage */}
 
       <div className="grid gap-4 xl:grid-cols-2">
+
         <TopComplaints analytics={analytics} />
 
         <AnalysisCoverage analytics={analytics} />
+
       </div>
+
+      {/* Hybrid Aspect Detection Analytics */}
+
+      <section className="space-y-4">
+
+        <div>
+
+          <h2 className="text-xl font-semibold tracking-tight text-slate-900">
+            Aspect Detection Analytics
+          </h2>
+
+          <p className="mt-1 text-sm text-slate-500">
+            Explore how the hybrid AI pipeline
+            detects and categorizes customer feedback.
+          </p>
+
+        </div>
+
+        <AspectDetectionStats
+          analytics={analytics}
+        />
+
+        <div className="grid gap-4 xl:grid-cols-2">
+
+          <AspectTypeChart
+            analytics={analytics}
+          />
+
+          <CategorizationMethodChart
+            analytics={analytics}
+          />
+
+        </div>
+
+      </section>
 
       {/* Recent Reviews */}
 
       <RecentReviews analytics={analytics} />
+
     </div>
   );
 }
