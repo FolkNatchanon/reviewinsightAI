@@ -1,128 +1,59 @@
-import {
-  MessageSquareText,
-  Tags,
-  ThumbsUp,
-  ThumbsDown,
-} from "lucide-react";
+"use client";
 
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { useMemo } from "react";
 
-const stats = [
-  {
-    title: "Total Reviews",
-    value: "0",
-    description: "Reviews analyzed",
-    icon: MessageSquareText,
-    color: "text-blue-600",
-    background: "bg-blue-50",
-  },
-  {
-    title: "Detected Aspects",
-    value: "0",
-    description: "Aspects extracted",
-    icon: Tags,
-    color: "text-violet-600",
-    background: "bg-violet-50",
-  },
-  {
-    title: "Positive Sentiment",
-    value: "—",
-    description: "Positive aspect ratio",
-    icon: ThumbsUp,
-    color: "text-green-600",
-    background: "bg-green-50",
-  },
-  {
-    title: "Negative Sentiment",
-    value: "—",
-    description: "Negative aspect ratio",
-    icon: ThumbsDown,
-    color: "text-red-600",
-    background: "bg-red-50",
-  },
-];
+import { PageHeader } from "@/components/layout/page-header";
+
+import { DashboardKpis } from "@/components/dashboard/dashboard-kpis";
+import { SentimentDistribution } from "@/components/dashboard/sentiment-distribution";
+import { CategoryChart } from "@/components/dashboard/category-chart";
+import { TopComplaints } from "@/components/dashboard/top-complaints";
+import { AnalysisCoverage } from "@/components/dashboard/analysis-coverage";
+import { RecentReviews } from "@/components/dashboard/recent-reviews";
+
+import { useAnalysis } from "@/contexts/analysis-context";
+import { calculateAnalytics } from "@/lib/analytics";
 
 export default function OverviewPage() {
+  const { results } = useAnalysis();
+
+  const analytics = useMemo(
+    () => calculateAnalytics(results),
+    [results]
+  );
+
   return (
     <div className="space-y-6">
-      <div>
-        <h2 className="text-3xl font-bold tracking-tight">
-          Overview
-        </h2>
+      {/* Page Header */}
 
-        <p className="mt-1 text-muted-foreground">
-          Monitor customer feedback and discover actionable insights.
-        </p>
+      <PageHeader
+        title="Overview"
+        description="Monitor customer feedback and discover actionable insights."
+      />
+
+      {/* KPI Cards */}
+
+      <DashboardKpis analytics={analytics} />
+
+      {/* Sentiment Charts */}
+
+      <div className="grid gap-4 xl:grid-cols-2">
+        <SentimentDistribution analytics={analytics} />
+
+        <CategoryChart analytics={analytics} />
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        {stats.map((stat) => (
-          <Card key={stat.title}>
-            <CardHeader className="flex flex-row items-center justify-between">
-              <CardTitle className="text-sm font-medium">
-                {stat.title}
-              </CardTitle>
+      {/* Complaints and Coverage */}
 
-              <div className={`rounded-lg p-2 ${stat.background}`}>
-                <stat.icon className={`size-5 ${stat.color}`} />
-              </div>
-            </CardHeader>
+      <div className="grid gap-4 xl:grid-cols-2">
+        <TopComplaints analytics={analytics} />
 
-            <CardContent>
-              <div className="text-3xl font-bold">
-                {stat.value}
-              </div>
-
-              <p className="mt-1 text-xs text-muted-foreground">
-                {stat.description}
-              </p>
-            </CardContent>
-          </Card>
-        ))}
+        <AnalysisCoverage analytics={analytics} />
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-2">
-        <Card>
-          <CardHeader>
-            <CardTitle>Sentiment Distribution</CardTitle>
-          </CardHeader>
+      {/* Recent Reviews */}
 
-          <CardContent className="flex min-h-72 items-center justify-center">
-            <p className="text-sm text-muted-foreground">
-              No analysis data available.
-            </p>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle>Sentiment by Category</CardTitle>
-          </CardHeader>
-
-          <CardContent className="flex min-h-72 items-center justify-center">
-            <p className="text-sm text-muted-foreground">
-              No category data available.
-            </p>
-          </CardContent>
-        </Card>
-      </div>
-
-      <Card>
-        <CardHeader>
-          <CardTitle>Recent Reviews</CardTitle>
-        </CardHeader>
-
-        <CardContent className="flex min-h-40 items-center justify-center">
-          <p className="text-sm text-muted-foreground">
-            Analyzed reviews will appear here.
-          </p>
-        </CardContent>
-      </Card>
+      <RecentReviews analytics={analytics} />
     </div>
   );
 }

@@ -1,0 +1,189 @@
+{
+    "Food": {
+        "General": [
+            "food",
+            "meal",
+            "meals",
+            "dish",
+            "dishes",
+            "cuisine"
+        ],
+        "Taste": [
+            "taste",
+            "flavor",
+            "flavour",
+            "seasoning",
+            "sauce"
+        ],
+        "Quality": [
+            "food quality",
+            "ingredients",
+            "ingredient"
+        ],
+        "Portion Size": [
+            "portion",
+            "portions",
+            "portion size",
+            "serving size"
+        ],
+        "Freshness": [
+            "freshness",
+            "fresh ingredients"
+        ],
+        "Temperature": [
+            "food temperature"
+        ],
+        "Menu Items": [
+            "pizza",
+            "pasta",
+            "steak",
+            "burger",
+            "burgers",
+            "soup",
+            "salad",
+            "salads",
+            "sandwich",
+            "sandwiches",
+            "chicken",
+            "beef",
+            "fish",
+            "seafood",
+            "rice",
+            "noodles",
+            "dessert",
+            "desserts",
+            "coffee",
+            "tea",
+            "drinks",
+            "beverages",
+            "bread",
+            "sushi"
+        ],
+        "Menu Variety": [
+            "menu",
+            "selection",
+            "food selection",
+            "menu variety"
+        ]
+    },
+    "Service": {
+        "General": [
+            "service",
+            "customer service"
+        ],
+        "Staff Attitude": [
+            "staff",
+            "waiter",
+            "waitress",
+            "server",
+            "servers",
+            "employees",
+            "manager",
+            "host"
+        ],
+        "Waiting Time": [
+            "waiting time",
+            "wait time",
+            "queue",
+            "waiting period",
+            "service speed"
+        ],
+        "Order Accuracy": [
+            "order",
+            "orders",
+            "order accuracy"
+        ],
+        "Reservation": [
+            "reservation",
+            "reservations",
+            "booking"
+        ]
+    },
+    "Price": {
+        "Affordability": [
+            "price",
+            "prices",
+            "cost",
+            "costs",
+            "pricing",
+            "bill",
+            "check"
+        ],
+        "Value for Money": [
+            "value",
+            "value for money",
+            "price performance"
+        ],
+        "Promotions": [
+            "discount",
+            "discounts",
+            "promotion",
+            "promotions",
+            "special offer"
+        ]
+    },
+    "Ambience": {
+        "Atmosphere": [
+            "atmosphere",
+            "ambience",
+            "ambiance",
+            "vibe"
+        ],
+        "Cleanliness": [
+            "cleanliness",
+            "table",
+            "tables",
+            "floor"
+        ],
+        "Noise Level": [
+            "noise",
+            "music",
+            "sound",
+            "noise level"
+        ],
+        "Decoration": [
+            "decor",
+            "decoration",
+            "interior",
+            "lighting"
+        ],
+        "Comfort": [
+            "seat",
+            "seats",
+            "seating",
+            "chair",
+            "chairs",
+            "temperature",
+            "air conditioning"
+        ]
+    },
+    "Facilities": {
+        "Parking": [
+            "parking",
+            "parking lot",
+            "parking space"
+        ],
+        "Restroom": [
+            "restroom",
+            "restrooms",
+            "bathroom",
+            "bathrooms",
+            "toilet",
+            "toilets"
+        ],
+        "Internet": [
+            "wifi",
+            "wi-fi",
+            "internet"
+        ],
+        "Accessibility": [
+            "entrance",
+            "wheelchair access",
+            "accessibility"
+        ],
+        "Location": [
+            "location",
+            "restaurant location"
+        ]
+    }
+}

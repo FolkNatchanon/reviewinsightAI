@@ -1,0 +1,29 @@
+# Node.js
+node_modules/
+.next/
+out/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# AI Model
+/backend/model/
+*.safetensors
+*.bin
+*.pt
+*.pth
+
+# Environment Variables
+.env
+.env.*
+!.env.example
+
+# Deployment
+.vercel/
+
+# Logs
+*.log

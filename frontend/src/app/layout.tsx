@@ -9,6 +9,8 @@ import {
 import { AppSidebar } from "@/components/layout/app-sidebar";
 import { AppHeader } from "@/components/layout/app-header";
 
+import { AnalysisProvider } from "@/contexts/analysis-context";
+
 import "./globals.css";
 
 const geistSans = Geist({
@@ -35,19 +37,21 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${geistSans.className} antialiased`}
       >
-        <SidebarProvider>
-          <AppSidebar />
+        <AnalysisProvider>
+          <SidebarProvider>
+            <AppSidebar />
 
-          <SidebarInset className="min-w-0">
-            <AppHeader />
+            <SidebarInset className="min-w-0">
+              <AppHeader />
 
-            <main className="flex-1 bg-slate-50 p-4 md:p-6 lg:p-8">
-              {children}
-            </main>
-          </SidebarInset>
-        </SidebarProvider>
+              <main className="flex-1 bg-slate-50 p-4 md:p-6 lg:p-8">
+                {children}
+              </main>
+            </SidebarInset>
+          </SidebarProvider>
+        </AnalysisProvider>
       </body>
     </html>
   );
