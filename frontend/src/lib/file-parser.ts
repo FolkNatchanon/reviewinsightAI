@@ -10,6 +10,8 @@ import type {
 const MAX_FILE_SIZE = 5 * 1024 * 1024;
 const MAX_ROWS = 5000;
 
+// Detect File Type
+
 function getFileType(
     fileName: string
 ): SupportedFileType {
@@ -30,6 +32,8 @@ function getFileType(
         "Unsupported file type. Please upload CSV, XLSX or TXT."
     );
 }
+
+// Normalize Column Names
 
 function normalizeColumns(
     headers: unknown[]
@@ -54,6 +58,8 @@ function normalizeColumns(
         return name;
     });
 }
+
+// Create Parsed Rows
 
 function createRows(
     data: unknown[][],
@@ -87,9 +93,16 @@ async function parseCSV(
         skipEmptyLines: false,
     });
 
-    if (parsed.errors.length > 0) {
+    // Allow valid single-column CSV files
+
+    const parsingErrors = parsed.errors.filter(
+        (error) =>
+            error.code !== "UndetectableDelimiter"
+    );
+
+    if (parsingErrors.length > 0) {
         throw new Error(
-            parsed.errors[0].message
+            parsingErrors[0].message
         );
     }
 
@@ -106,6 +119,8 @@ async function parseCSV(
         data.pop();
     }
 
+    // Validate minimum data requirements
+
     if (data.length < 2) {
         throw new Error(
             "CSV must contain a header and at least one data row."
@@ -113,6 +128,20 @@ async function parseCSV(
     }
 
     const columns = normalizeColumns(data[0]);
+
+    // Prevent silent data loss from extra columns
+
+    const invalidRowIndex = data
+        .slice(1)
+        .findIndex(
+            (row) => row.length > columns.length
+        );
+
+    if (invalidRowIndex !== -1) {
+        throw new Error(
+            `CSV row ${invalidRowIndex + 2} contains more columns than the header.`
+        );
+    }
 
     const rows = createRows(
         data.slice(1),
@@ -225,8 +254,12 @@ async function parseTXT(
 export async function parseReviewFile(
     file: File
 ): Promise<ParsedFile> {
+    // Validate file size
+
     if (file.size === 0) {
-        throw new Error("The file is empty.");
+        throw new Error(
+            "The file is empty."
+        );
     }
 
     if (file.size > MAX_FILE_SIZE) {
@@ -235,9 +268,13 @@ export async function parseReviewFile(
         );
     }
 
+    // Detect file type
+
     const fileType = getFileType(file.name);
 
     let parsedFile: ParsedFile;
+
+    // Select appropriate parser
 
     switch (fileType) {
         case "csv":
@@ -252,6 +289,8 @@ export async function parseReviewFile(
             parsedFile = await parseTXT(file);
             break;
     }
+
+    // Validate parsed rows
 
     if (parsedFile.rows.length === 0) {
         throw new Error(
