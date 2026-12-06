@@ -4,6 +4,8 @@ import { useMemo } from "react";
 
 import { PageHeader } from "@/components/layout/page-header";
 
+// Dashboard Components
+
 import { DashboardKpis } from "@/components/dashboard/dashboard-kpis";
 import { SentimentDistribution } from "@/components/dashboard/sentiment-distribution";
 import { CategoryChart } from "@/components/dashboard/category-chart";
@@ -17,8 +19,15 @@ import { AspectDetectionStats } from "@/components/dashboard/aspect-detection-st
 import { AspectTypeChart } from "@/components/dashboard/aspect-type-chart";
 import { CategorizationMethodChart } from "@/components/dashboard/categorization-method-chart";
 
+// Export Components
+
+import { ExportReportButton } from "@/components/export/export-report-button";
+
+// Context and Analytics
+
 import { useAnalysis } from "@/contexts/analysis-context";
 import { calculateAnalytics } from "@/lib/analytics";
+
 
 export default function OverviewPage() {
 
@@ -29,39 +38,63 @@ export default function OverviewPage() {
     [results]
   );
 
+
   return (
-    <div className="space-y-6">
+
+    <div className="min-w-0 space-y-6">
 
       {/* Page Header */}
 
-      <PageHeader
-        title="Overview"
-        description="Monitor customer feedback and discover actionable insights."
-      />
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+
+        <PageHeader
+          title="Overview"
+          description="Monitor customer feedback and business performance."
+        />
+
+        <ExportReportButton
+          results={results}
+        />
+
+      </div>
+
 
       {/* Main KPI Cards */}
 
-      <DashboardKpis analytics={analytics} />
+      <DashboardKpis
+        analytics={analytics}
+      />
+
 
       {/* Sentiment Charts */}
 
       <div className="grid gap-4 xl:grid-cols-2">
 
-        <SentimentDistribution analytics={analytics} />
+        <SentimentDistribution
+          analytics={analytics}
+        />
 
-        <CategoryChart analytics={analytics} />
+        <CategoryChart
+          analytics={analytics}
+        />
 
       </div>
+
 
       {/* Complaints and Coverage */}
 
       <div className="grid gap-4 xl:grid-cols-2">
 
-        <TopComplaints analytics={analytics} />
+        <TopComplaints
+          analytics={analytics}
+        />
 
-        <AnalysisCoverage analytics={analytics} />
+        <AnalysisCoverage
+          analytics={analytics}
+        />
 
       </div>
+
 
       {/* Hybrid Aspect Detection Analytics */}
 
@@ -70,19 +103,25 @@ export default function OverviewPage() {
         <div>
 
           <h2 className="text-xl font-semibold tracking-tight text-slate-900">
+
             Aspect Detection Analytics
+
           </h2>
 
           <p className="mt-1 text-sm text-slate-500">
+
             Explore how the hybrid AI pipeline
             detects and categorizes customer feedback.
+
           </p>
 
         </div>
 
+
         <AspectDetectionStats
           analytics={analytics}
         />
+
 
         <div className="grid gap-4 xl:grid-cols-2">
 
@@ -98,10 +137,15 @@ export default function OverviewPage() {
 
       </section>
 
+
       {/* Recent Reviews */}
 
-      <RecentReviews analytics={analytics} />
+      <RecentReviews
+        analytics={analytics}
+      />
 
     </div>
+
   );
+
 }
