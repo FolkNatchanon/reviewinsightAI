@@ -31,4 +31,21 @@ export const INSIGHT_CONFIG = {
         maxItems: 3,
     },
 
+    priority: {
+        volumeTarget: 20,
+
+        weights: {
+            negativeRate: 0.5,
+            volume: 0.3,
+            affectedRate: 0.2,
+        },
+
+        levels: {
+            critical: 80,
+            high: 60,
+            medium: 40,
+        },
+    },
+
 } as const;
+

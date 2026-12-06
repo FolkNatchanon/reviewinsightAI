@@ -46,6 +46,7 @@ export type InsightType =
     | "observation";
 
 export type PriorityLevel =
+    | "critical"
     | "high"
     | "medium"
     | "low";
@@ -85,4 +86,17 @@ export interface BusinessImprovement
     type: "improvement";
 
     strengthScore: null;
+
+    priorityBreakdown?: PriorityBreakdown;
+}
+
+
+export interface PriorityBreakdown {
+    negativeRate: number;
+    volumeScore: number;
+    affectedRate: number;
+
+    negativeRateContribution: number;
+    volumeContribution: number;
+    affectedRateContribution: number;
 }

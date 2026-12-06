@@ -22,6 +22,10 @@ import {
     detectImprovementOpportunities,
 } from "@/lib/insights/improvement-detection";
 
+import {
+    rankImprovementOpportunities,
+} from "@/lib/insights/priority-scoring";
+
 
 export default function BusinessInsightsPage() {
 
@@ -37,10 +41,19 @@ export default function BusinessInsightsPage() {
         [statistics]
     );
 
-    const improvements = useMemo(
-        () => detectImprovementOpportunities(statistics),
-        [statistics]
-    );
+    const improvements = useMemo(() => {
+
+        const detectedImprovements =
+            detectImprovementOpportunities(
+                statistics
+            );
+
+        return rankImprovementOpportunities(
+            detectedImprovements,
+            results.length
+        );
+
+    }, [statistics, results.length]);
 
     return (
         <div className="space-y-6">
