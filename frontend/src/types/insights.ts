@@ -77,5 +77,12 @@ export interface BusinessStrength
     type: "strength";
 
     strengthScore: number;
+}
 
+export interface BusinessImprovement
+    extends BusinessInsight {
+
+    type: "improvement";
+
+    strengthScore: null;
 }

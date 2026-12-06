@@ -117,15 +117,22 @@ export default function ReviewExplorerPage() {
     // Clear all reviews
 
     function handleClearAll() {
+
         const confirmed = window.confirm(
-            "Delete all analyzed reviews? This action cannot be undone."
+            `Delete all ${results.length} analyzed reviews?\n\n` +
+            "This will permanently remove all saved analysis " +
+            "results from this browser.\n\n" +
+            "This action cannot be undone."
         );
 
         if (!confirmed) return;
 
         clearResults();
+
         setSelectedReview(null);
+
         setFilters(defaultExplorerFilters);
+
         setPage(1);
     }
 

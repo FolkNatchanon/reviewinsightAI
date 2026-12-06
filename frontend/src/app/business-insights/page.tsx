@@ -18,6 +18,11 @@ import {
     detectBusinessStrengths,
 } from "@/lib/insights/strength-detection";
 
+import {
+    detectImprovementOpportunities,
+} from "@/lib/insights/improvement-detection";
+
+
 export default function BusinessInsightsPage() {
 
     const { results } = useAnalysis();
@@ -29,6 +34,11 @@ export default function BusinessInsightsPage() {
 
     const strengths = useMemo(
         () => detectBusinessStrengths(statistics),
+        [statistics]
+    );
+
+    const improvements = useMemo(
+        () => detectImprovementOpportunities(statistics),
         [statistics]
     );
 
@@ -78,6 +88,47 @@ export default function BusinessInsightsPage() {
                 )}
 
             </div>
+
+
+            {/* Improvement Opportunities Preview */}
+
+            <div className="rounded-xl border bg-white p-6">
+
+                <h2 className="mb-4 text-lg font-semibold">
+                    Improvement Opportunities — Development Preview
+                </h2>
+
+                <p className="mb-4 text-sm text-slate-500">
+                    Detected improvements: {improvements.length}
+                </p>
+
+                {improvements.length === 0 ? (
+
+                    <div className="rounded-lg border border-dashed p-8 text-center">
+
+                        <p className="font-medium">
+                            No improvement opportunities identified
+                        </p>
+
+                        <p className="mt-2 text-sm text-slate-500">
+                            More negative feedback or stronger
+                            supporting evidence may be needed.
+                        </p>
+
+                    </div>
+
+                ) : (
+
+                    <pre className="max-h-[650px] overflow-auto whitespace-pre-wrap rounded-lg bg-slate-100 p-4 text-xs">
+
+                        {JSON.stringify(improvements, null, 2)}
+
+                    </pre>
+
+                )}
+
+            </div>
+
 
             {/* Subcategory Analytics Preview */}
 
