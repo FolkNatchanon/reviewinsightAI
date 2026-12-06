@@ -2,22 +2,36 @@ from uuid import uuid4
 from datetime import datetime, timezone
 from time import perf_counter
 
-from core.hybrid_pipeline import extract_and_categorize
+from core.hybrid_pipeline import (
+    extract_and_categorize,
+)
+
 from core.sentiment import predict_sentiment
 
 from schemas.analysis import (
     AnalyzeResponse,
     AspectResult,
-    AnalysisSummary
+    AnalysisSummary,
 )
 
 
-def analyze_review(review: str) -> AnalyzeResponse:
+def analyze_review(
+    review: str,
+    custom_dictionary: dict[
+        str, dict[str, list[str]]
+    ] | None = None,
+    prepared_patterns: list[dict] | None = None
+) -> AnalyzeResponse:
 
     start_time = perf_counter()
 
     # Hybrid Aspect Extraction & Categorization
-    extracted_aspects = extract_and_categorize(review)
+
+    extracted_aspects = extract_and_categorize(
+        review=review,
+        custom_dictionary=custom_dictionary,
+        prepared_patterns=prepared_patterns
+    )
 
     results = []
 
@@ -28,6 +42,7 @@ def analyze_review(review: str) -> AnalyzeResponse:
     }
 
     # Aspect-Level Sentiment Classification
+
     for aspect in extracted_aspects:
 
         prediction = predict_sentiment(
@@ -87,6 +102,7 @@ def analyze_review(review: str) -> AnalyzeResponse:
         aspects=results,
 
         summary=AnalysisSummary(
+
             totalAspects=len(results),
 
             positive=sentiment_counts["positive"],

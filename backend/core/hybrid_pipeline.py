@@ -1,12 +1,14 @@
-from core.implicit_extractor import extract_all_aspects
+from core.implicit_extractor import (
+    extract_all_aspects,
+)
 
 from core.context_categorizer import (
     refine_aspect_category,
-    has_ambiguous_context
+    has_ambiguous_context,
 )
 
 from core.semantic_categorizer import (
-    refine_semantic_aspect
+    refine_semantic_aspect,
 )
 
 
@@ -15,18 +17,29 @@ def categorize_aspect(
     aspect: dict
 ) -> dict:
 
-    original = aspect.copy()
+    result = aspect.copy()
 
-    # Step 1: Preserve implicit categories
+    # Preserve custom category assignments
 
-    if original.get("aspectType") == "implicit":
+    if result.pop("isCustom", False):
 
-        return {
-            **original,
-            "categorizationMethod": "implicit_pattern"
-        }
+        result["categorizationMethod"] = (
+            "dictionary"
+        )
 
-    # Step 2: Preserve specific dictionary categories
+        return result
+
+    # Preserve implicit pattern categories
+
+    if result.get("aspectType") == "implicit":
+
+        result["categorizationMethod"] = (
+            "implicit_pattern"
+        )
+
+        return result
+
+    # Specific dictionary categories
 
     refinable_subcategories = {
         "General",
@@ -34,79 +47,87 @@ def categorize_aspect(
         "Atmosphere"
     }
 
-    if original["subcategory"] not in refinable_subcategories:
+    if (
+        result["subcategory"]
+        not in refinable_subcategories
+    ):
 
-        return {
-            **original,
-            "categorizationMethod": "dictionary"
-        }
+        result["categorizationMethod"] = (
+            "dictionary"
+        )
 
-    # Step 3: Protect ambiguous contexts
+        return result
 
-    if has_ambiguous_context(review, original):
+    # Preserve ambiguous contexts
 
-        return {
-            **original,
-            "categorizationMethod": "ambiguous_fallback"
-        }
+    if has_ambiguous_context(review, result):
 
-    # Step 4: Apply context rules
+        result["categorizationMethod"] = (
+            "ambiguous_fallback"
+        )
 
-    rule_result = refine_aspect_category(
+        return result
+
+    # Context rule refinement
+
+    context_result = refine_aspect_category(
         review,
-        original
+        result
     )
 
     if (
-        rule_result["subcategory"]
-        != original["subcategory"]
+        context_result["subcategory"]
+        != result["subcategory"]
     ):
 
-        return {
-            **rule_result,
-            "categorizationMethod": "context_rule"
-        }
+        context_result["categorizationMethod"] = (
+            "context_rule"
+        )
 
-    # Step 5: Apply semantic similarity
+        return context_result
+
+    # Semantic category refinement
 
     semantic_result = refine_semantic_aspect(
         review,
-        rule_result
+        result
     )
 
     if (
         semantic_result["subcategory"]
-        != rule_result["subcategory"]
+        != result["subcategory"]
     ):
 
-        return {
-            **semantic_result,
-            "categorizationMethod": "semantic"
-        }
+        semantic_result["categorizationMethod"] = (
+            "semantic"
+        )
 
-    # Step 6: Preserve original category
+        return semantic_result
 
-    return {
-        **original,
-        "categorizationMethod": "dictionary_fallback"
-    }
+    # Dictionary fallback
+
+    result["categorizationMethod"] = (
+        "dictionary_fallback"
+    )
+
+    return result
 
 
 def extract_and_categorize(
-    review: str
+    review: str,
+    custom_dictionary: dict[
+        str, dict[str, list[str]]
+    ] | None = None,
+    prepared_patterns: list[dict] | None = None
 ) -> list[dict]:
 
-    aspects = extract_all_aspects(review)
+    aspects = extract_all_aspects(
+        review,
+        custom_dictionary=custom_dictionary,
+        prepared_patterns=prepared_patterns
+    )
 
-    categorized_aspects = []
-
-    for aspect in aspects:
-
-        categorized = categorize_aspect(
-            review,
-            aspect
-        )
-
-        categorized_aspects.append(categorized)
-
-    return categorized_aspects
+    return [
+        categorize_aspect(review, aspect)
+        for aspect in aspects
+    ]

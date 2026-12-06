@@ -16,6 +16,8 @@ from core.semantic_model import load_semantic_model
 
 from core.semantic_categorizer import build_semantic_index
 
+from routers.categories import router as categories_router
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -70,6 +72,7 @@ app.add_middleware(
 
 app.include_router(analysis_router)
 
+app.include_router(categories_router)
 
 @app.get("/", tags=["System"])
 def root():

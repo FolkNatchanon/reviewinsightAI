@@ -2,6 +2,8 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, model_validator
 
+from schemas.categories import MAX_CATEGORIES
+
 
 Sentiment = Literal["positive", "neutral", "negative"]
 
@@ -62,6 +64,13 @@ class AnalyzeRequest(BaseModel):
     review: str = Field(
         min_length=1,
         max_length=2000,
+    )
+
+    customDictionary: dict[
+        str, dict[str, list[str]]
+    ] = Field(
+        default_factory=dict,
+        max_length=MAX_CATEGORIES,
     )
 
     @model_validator(mode="after")
@@ -127,9 +136,17 @@ class BulkReviewItem(BaseModel):
 
 
 class BulkAnalyzeRequest(BaseModel):
+
     reviews: list[BulkReviewItem] = Field(
         min_length=1,
         max_length=20,
+    )
+
+    customDictionary: dict[
+        str, dict[str, list[str]]
+    ] = Field(
+        default_factory=dict,
+        max_length=MAX_CATEGORIES,
     )
 
 

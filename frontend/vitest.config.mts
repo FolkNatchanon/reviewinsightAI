@@ -1,16 +1,19 @@
 import { defineConfig } from "vitest/config";
-import { fileURLToPath } from "node:url";
+import path from "node:path";
 
 export default defineConfig({
+
     resolve: {
         alias: {
-            "@": fileURLToPath(
-                new URL("./src", import.meta.url)
+            "@": path.resolve(
+                import.meta.dirname,
+                "./src"
             ),
         },
     },
 
     test: {
+
         environment: "node",
 
         include: [
@@ -18,15 +21,19 @@ export default defineConfig({
         ],
 
         coverage: {
+
             provider: "v8",
 
             reporter: [
                 "text",
                 "html",
+                "json-summary",
             ],
 
             include: [
                 "src/lib/insights/**/*.ts",
+                "src/lib/categories/**/*.ts",
+                "src/lib/export/**/*.ts",
             ],
 
             exclude: [
@@ -34,13 +41,15 @@ export default defineConfig({
                 "**/__tests__/**",
             ],
 
-            reportsDirectory: "./coverage",
             thresholds: {
                 statements: 90,
                 branches: 80,
                 functions: 90,
                 lines: 90,
             },
+
         },
+
     },
+
 });

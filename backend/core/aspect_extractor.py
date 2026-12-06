@@ -18,16 +18,18 @@ def load_dictionary():
     with open(
         DICTIONARY_PATH,
         "r",
-        encoding="utf-8",
+        encoding="utf-8"
     ) as file:
 
         return json.load(file)
 
 
-@lru_cache(maxsize=1)
-def build_patterns():
+def compile_dictionary_patterns(
+    dictionary: dict[str, dict[str, list[str]]],
+    custom_lookup: dict | None = None
+) -> list[dict]:
 
-    dictionary = load_dictionary()
+    custom_lookup = custom_lookup or {}
 
     patterns = []
 
@@ -39,56 +41,120 @@ def build_patterns():
 
                 pattern = re.compile(
                     rf"(?<!\w){re.escape(keyword)}(?!\w)",
-                    re.IGNORECASE,
+                    re.IGNORECASE
                 )
 
                 patterns.append({
                     "pattern": pattern,
                     "category": category,
                     "subcategory": subcategory,
+                    "isCustom": (
+                        keyword.casefold()
+                        in custom_lookup
+                    )
                 })
 
     return patterns
 
 
-def extract_aspects(review: str) -> list[dict]:
+@lru_cache(maxsize=1)
+def build_patterns():
 
-    candidates = []
+    dictionary = load_dictionary()
 
-    for item in build_patterns():
+    return compile_dictionary_patterns(
+        dictionary
+    )
 
-        for match in item["pattern"].finditer(review):
 
-            candidates.append({
-                "target": match.group(),
-                "start": match.start(),
-                "end": match.end(),
-                "category": item["category"],
-                "subcategory": item["subcategory"],
-            })
+def build_request_patterns(
+    custom_dictionary: dict[
+        str, dict[str, list[str]]
+    ] | None = None
+) -> list[dict]:
 
-    # Prefer longer phrases when matches overlap
-    candidates.sort(
-        key=lambda item: (
-            -(item["end"] - item["start"]),
-            item["start"],
+    if not custom_dictionary:
+
+        return build_patterns()
+
+    from core.dictionary_manager import (
+        prepare_dictionary,
+    )
+
+    merged_dictionary, custom_lookup = (
+        prepare_dictionary(
+            custom_dictionary
         )
     )
 
-    results = []
+    return compile_dictionary_patterns(
+        dictionary=merged_dictionary,
+        custom_lookup=custom_lookup
+    )
+
+
+def extract_aspects(
+    review: str,
+    custom_dictionary: dict[
+        str, dict[str, list[str]]
+    ] | None = None,
+    prepared_patterns: list[dict] | None = None
+) -> list[dict]:
+
+    patterns = (
+        prepared_patterns
+        if prepared_patterns is not None
+        else build_request_patterns(
+            custom_dictionary
+        )
+    )
+
+    candidates = []
+
+    for rule in patterns:
+
+        for match in rule["pattern"].finditer(review):
+
+            candidate = {
+                "target": match.group(),
+                "start": match.start(),
+                "end": match.end(),
+                "category": rule["category"],
+                "subcategory": rule["subcategory"]
+            }
+
+            if rule["isCustom"]:
+
+                candidate["isCustom"] = True
+
+            candidates.append(candidate)
+
+    # Prefer longer matching keywords
+
+    candidates.sort(
+        key=lambda item: (
+            -(item["end"] - item["start"]),
+            item["start"]
+        )
+    )
+
+    selected = []
 
     for candidate in candidates:
 
-        overlaps = any(
+        has_overlap = any(
             candidate["start"] < existing["end"]
             and candidate["end"] > existing["start"]
-            for existing in results
+            for existing in selected
         )
 
-        if not overlaps:
-            results.append(candidate)
+        if has_overlap:
 
-    # Restore original review order
-    results.sort(key=lambda item: item["start"])
+            continue
 
-    return results
+        selected.append(candidate)
+
+    return sorted(
+        selected,
+        key=lambda item: item["start"]
+    )

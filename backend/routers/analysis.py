@@ -3,30 +3,30 @@ from time import perf_counter
 from fastapi import APIRouter, HTTPException
 
 from core.sentiment import predict_sentiment
-from schemas.analysis import (
-    PredictRequest,
-    PredictResponse,
-)
 
 from core.analysis_service import analyze_review
-
-from schemas.analysis import (
-    AnalyzeRequest,
-    AnalyzeResponse,
-)
 
 from core.bulk_analysis_service import analyze_bulk
 
 from schemas.analysis import (
+    PredictRequest,
+    PredictResponse,
+    AnalyzeRequest,
+    AnalyzeResponse,
     BulkAnalyzeRequest,
     BulkAnalyzeResponse,
 )
+
 
 router = APIRouter(
     prefix="/api",
     tags=["Analysis"],
 )
 
+
+# ========================================
+# Sentiment Prediction
+# ========================================
 
 @router.post(
     "/predict",
@@ -37,6 +37,7 @@ def predict(request: PredictRequest):
     start_time = perf_counter()
 
     try:
+
         result = predict_sentiment(
             review=request.review,
             start=request.start,
@@ -44,6 +45,7 @@ def predict(request: PredictRequest):
         )
 
     except ValueError as error:
+
         raise HTTPException(
             status_code=422,
             detail=str(error),
@@ -55,8 +57,16 @@ def predict(request: PredictRequest):
 
     return {
         **result,
-        "processingTimeMs": round(processing_time, 2),
+        "processingTimeMs": round(
+            processing_time,
+            2
+        ),
     }
+
+
+# ========================================
+# Single Analysis
+# ========================================
 
 @router.post(
     "/analyze",
@@ -68,6 +78,7 @@ def analyze(request: AnalyzeRequest):
 
         return analyze_review(
             review=request.review,
+            custom_dictionary=request.customDictionary
         )
 
     except ValueError as error:
@@ -77,6 +88,11 @@ def analyze(request: AnalyzeRequest):
             detail=str(error),
         ) from error
 
+
+# ========================================
+# Bulk Analysis
+# ========================================
+
 @router.post(
     "/analyze/bulk",
     response_model=BulkAnalyzeResponse,
@@ -85,6 +101,16 @@ def bulk_analyze(
     request: BulkAnalyzeRequest,
 ):
 
-    return analyze_bulk(
-        reviews=request.reviews
-    )
+    try:
+
+        return analyze_bulk(
+            reviews=request.reviews,
+            custom_dictionary=request.customDictionary
+        )
+
+    except ValueError as error:
+
+        raise HTTPException(
+            status_code=422,
+            detail=str(error),
+        ) from error

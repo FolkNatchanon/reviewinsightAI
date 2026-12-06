@@ -5,10 +5,15 @@ import type {
     BulkAnalyzeResponse,
 } from "@/types/bulk";
 
+import type {
+    CustomDictionary,
+} from "@/types/categories";
+
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
 export async function analyzeReview(
-    review: string
+    review: string,
+    customDictionary: CustomDictionary = {}
 ): Promise<AnalysisResult> {
     if (!API_URL) {
         throw new Error("Backend API URL is not configured.");
@@ -25,6 +30,7 @@ export async function analyzeReview(
 
             body: JSON.stringify({
                 review,
+                customDictionary,
             }),
 
             signal: AbortSignal.timeout(30000),
@@ -45,7 +51,8 @@ export async function analyzeReview(
 }
 
 export async function analyzeBulkReviews(
-    reviews: BulkReviewItem[]
+    reviews: BulkReviewItem[],
+    customDictionary: CustomDictionary = {}
 ): Promise<BulkAnalyzeResponse> {
     const apiUrl = process.env.NEXT_PUBLIC_API_URL;
 
@@ -66,6 +73,7 @@ export async function analyzeBulkReviews(
 
             body: JSON.stringify({
                 reviews,
+                customDictionary,
             }),
 
             signal: AbortSignal.timeout(120000),

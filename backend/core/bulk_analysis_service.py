@@ -6,6 +6,10 @@ from uuid import uuid4
 
 from core.analysis_service import analyze_review
 
+from core.aspect_extractor import (
+    build_request_patterns,
+)
+
 from schemas.analysis import (
     AnalyzeRequest,
     BulkReviewItem,
@@ -17,9 +21,18 @@ logger = logging.getLogger(__name__)
 
 def analyze_bulk(
     reviews: list[BulkReviewItem],
+    custom_dictionary: dict[
+        str, dict[str, list[str]]
+    ] | None = None
 ) -> dict:
 
     start_time = perf_counter()
+
+    # Prepare dictionary patterns once per batch
+
+    prepared_patterns = build_request_patterns(
+        custom_dictionary
+    )
 
     results = []
     errors = []
@@ -36,13 +49,12 @@ def analyze_bulk(
                 review=item.review
             )
 
-            # Reuse hybrid analysis pipeline
+            # Reuse prepared patterns
 
             result = analyze_review(
-                review=validated.review
+                review=validated.review,
+                prepared_patterns=prepared_patterns
             )
-
-            # Store only successfully analyzed reviews
 
             results.append({
                 "rowNumber": item.rowNumber,

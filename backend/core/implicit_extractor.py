@@ -179,14 +179,24 @@ def extract_implicit_aspects(
     )
 
 
-def extract_all_aspects(review: str) -> list[dict]:
+def extract_all_aspects(
+    review: str,
+    custom_dictionary: dict[
+        str, dict[str, list[str]]
+    ] | None = None,
+    prepared_patterns: list[dict] | None = None
+) -> list[dict]:
 
     explicit_aspects = [
         {
             **aspect,
             "aspectType": "explicit"
         }
-        for aspect in extract_aspects(review)
+        for aspect in extract_aspects(
+            review,
+            custom_dictionary=custom_dictionary,
+            prepared_patterns=prepared_patterns
+        )
     ]
 
     implicit_aspects = extract_implicit_aspects(
