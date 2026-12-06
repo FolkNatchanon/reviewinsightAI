@@ -11,57 +11,37 @@ import {
 } from "@/contexts/analysis-context";
 
 import {
-    calculateSubcategoryAnalytics,
-} from "@/lib/insights/subcategory-analytics";
-
-import {
-    detectBusinessStrengths,
-} from "@/lib/insights/strength-detection";
-
-import {
-    detectImprovementOpportunities,
-} from "@/lib/insights/improvement-detection";
-
-import {
-    rankImprovementOpportunities,
-} from "@/lib/insights/priority-scoring";
+    generateBusinessInsights,
+} from "@/lib/insights/business-insights";
 
 
 export default function BusinessInsightsPage() {
 
     const { results } = useAnalysis();
 
-    const statistics = useMemo(
-        () => calculateSubcategoryAnalytics(results),
+    // ========================================
+    // Generate Business Insights
+    // ========================================
+
+    const {
+        statistics,
+        strengths,
+        improvements,
+    } = useMemo(
+        () => generateBusinessInsights(results),
         [results]
     );
 
-    const strengths = useMemo(
-        () => detectBusinessStrengths(statistics),
-        [statistics]
-    );
-
-    const improvements = useMemo(() => {
-
-        const detectedImprovements =
-            detectImprovementOpportunities(
-                statistics
-            );
-
-        return rankImprovementOpportunities(
-            detectedImprovements,
-            results.length
-        );
-
-    }, [statistics, results.length]);
 
     return (
+
         <div className="space-y-6">
 
             <PageHeader
                 title="Business Insights"
                 description="Discover business strengths and improvement opportunities."
             />
+
 
             {/* Business Strengths Preview */}
 
@@ -164,5 +144,6 @@ export default function BusinessInsightsPage() {
             </div>
 
         </div>
+
     );
 }
