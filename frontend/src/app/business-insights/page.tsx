@@ -2,6 +2,16 @@
 
 import { useMemo } from "react";
 
+import Link from "next/link";
+
+import {
+    TrendingUp,
+    Target,
+    ChartNoAxesCombined,
+    Info,
+    ArrowRight,
+} from "lucide-react";
+
 import {
     PageHeader,
 } from "@/components/layout/page-header";
@@ -14,14 +24,22 @@ import {
     generateBusinessInsights,
 } from "@/lib/insights/business-insights";
 
+import {
+    InsightSummary,
+} from "@/components/insights/insight-summary";
+
+import {
+    InsightCard,
+} from "@/components/insights/insight-card";
+
+import {
+    SubcategoryTable,
+} from "@/components/insights/subcategory-table";
+
 
 export default function BusinessInsightsPage() {
 
     const { results } = useAnalysis();
-
-    // ========================================
-    // Generate Business Insights
-    // ========================================
 
     const {
         statistics,
@@ -35,113 +53,240 @@ export default function BusinessInsightsPage() {
 
     return (
 
-        <div className="space-y-6">
+        <div className="min-w-0 space-y-8">
+
+            {/* Page Header */}
 
             <PageHeader
                 title="Business Insights"
-                description="Discover business strengths and improvement opportunities."
+                description="Turn customer feedback into actionable business decisions."
             />
 
 
-            {/* Business Strengths Preview */}
+            {/* Summary Cards */}
 
-            <div className="rounded-xl border bg-white p-6">
+            <InsightSummary
+                totalReviews={results.length}
+                totalStrengths={strengths.length}
+                totalImprovements={improvements.length}
+                totalSubcategories={statistics.length}
+            />
 
-                <h2 className="mb-4 text-lg font-semibold">
-                    Business Strengths — Development Preview
-                </h2>
 
-                <p className="mb-4 text-sm text-slate-500">
-                    Detected strengths: {strengths.length}
-                </p>
+            {/* Empty Dataset */}
 
-                {strengths.length === 0 ? (
+            {results.length === 0 ? (
 
-                    <div className="rounded-lg border border-dashed p-8 text-center">
+                <div className="flex flex-col items-center rounded-xl border border-dashed bg-card px-6 py-16 text-center">
 
-                        <p className="font-medium">
-                            No business strengths identified
-                        </p>
+                    <div className="rounded-full bg-muted p-4">
 
-                        <p className="mt-2 text-sm text-slate-500">
-                            More positive feedback or stronger
-                            supporting evidence may be needed.
-                        </p>
+                        <ChartNoAxesCombined className="h-8 w-8 text-muted-foreground" />
 
                     </div>
 
-                ) : (
+                    <h2 className="mt-5 text-xl font-semibold">
+                        No review data available
+                    </h2>
 
-                    <pre className="max-h-[650px] overflow-auto whitespace-pre-wrap rounded-lg bg-slate-100 p-4 text-xs">
+                    <p className="mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">
+                        Analyze customer reviews to discover business
+                        strengths, improvement opportunities, and
+                        actionable recommendations.
+                    </p>
 
-                        {JSON.stringify(strengths, null, 2)}
+                    <Link
+                        href="/bulk-analysis"
+                        className="mt-6 inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
+                    >
+                        Analyze Reviews
+                        <ArrowRight className="h-4 w-4" />
+                    </Link>
 
-                    </pre>
+                </div>
 
-                )}
+            ) : (
 
-            </div>
+                <>
+
+                    {/* Business Strengths */}
+
+                    <section className="min-w-0 space-y-4">
+
+                        <div>
+
+                            <div className="flex items-center gap-2">
+
+                                <TrendingUp className="h-5 w-5 shrink-0 text-emerald-600" />
+
+                                <h2 className="text-xl font-semibold">
+                                    Business Strengths
+                                </h2>
+
+                                <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-medium text-emerald-700">
+                                    {strengths.length}
+                                </span>
+
+                            </div>
+
+                            <p className="mt-1 text-sm text-muted-foreground">
+                                Areas receiving consistently positive customer feedback.
+                            </p>
+
+                        </div>
+
+                        {strengths.length === 0 ? (
+
+                            <div className="rounded-xl border border-dashed bg-card p-10 text-center">
+
+                                <TrendingUp className="mx-auto mb-3 h-7 w-7 text-muted-foreground" />
+
+                                <p className="font-medium">
+                                    No business strengths identified
+                                </p>
+
+                                <p className="mt-2 text-sm text-muted-foreground">
+                                    No topics currently meet the strength
+                                    detection thresholds.
+                                </p>
+
+                            </div>
+
+                        ) : (
+
+                            <div
+                                className={`grid min-w-0 grid-cols-1 gap-4 ${strengths.length > 1
+                                    ? "2xl:grid-cols-2"
+                                    : ""
+                                    }`}
+                            >
+
+                                {strengths.map((insight) => (
+
+                                    <InsightCard
+                                        key={insight.id}
+                                        insight={insight}
+                                    />
+
+                                ))}
+
+                            </div>
+
+                        )}
+
+                    </section>
 
 
-            {/* Improvement Opportunities Preview */}
+                    {/* Improvement Opportunities */}
 
-            <div className="rounded-xl border bg-white p-6">
+                    <section className="min-w-0 space-y-4">
 
-                <h2 className="mb-4 text-lg font-semibold">
-                    Improvement Opportunities — Development Preview
-                </h2>
+                        <div>
 
-                <p className="mb-4 text-sm text-slate-500">
-                    Detected improvements: {improvements.length}
-                </p>
+                            <div className="flex items-center gap-2">
 
-                {improvements.length === 0 ? (
+                                <Target className="h-5 w-5 shrink-0 text-orange-600" />
 
-                    <div className="rounded-lg border border-dashed p-8 text-center">
+                                <h2 className="text-xl font-semibold">
+                                    Improvement Opportunities
+                                </h2>
 
-                        <p className="font-medium">
-                            No improvement opportunities identified
-                        </p>
+                                <span className="rounded-full bg-orange-100 px-2.5 py-0.5 text-xs font-medium text-orange-700">
+                                    {improvements.length}
+                                </span>
 
-                        <p className="mt-2 text-sm text-slate-500">
-                            More negative feedback or stronger
-                            supporting evidence may be needed.
-                        </p>
+                            </div>
+
+                            <p className="mt-1 text-sm text-muted-foreground">
+                                Recurring customer concerns ranked by
+                                their calculated priority scores.
+                            </p>
+
+                        </div>
+
+                        {improvements.length === 0 ? (
+
+                            <div className="rounded-xl border border-dashed bg-card p-10 text-center">
+
+                                <Target className="mx-auto mb-3 h-7 w-7 text-muted-foreground" />
+
+                                <p className="font-medium">
+                                    No improvement opportunities identified
+                                </p>
+
+                                <p className="mt-2 text-sm text-muted-foreground">
+                                    No topics currently meet the improvement
+                                    detection thresholds.
+                                </p>
+
+                            </div>
+
+                        ) : (
+
+                            <div
+                                className={`grid min-w-0 grid-cols-1 gap-4 ${improvements.length > 1
+                                    ? "2xl:grid-cols-2"
+                                    : ""
+                                    }`}
+                            >
+
+                                {improvements.map((insight, index) => (
+
+                                    <InsightCard
+                                        key={insight.id}
+                                        insight={insight}
+                                        rank={index + 1}
+                                    />
+
+                                ))}
+
+                            </div>
+
+                        )}
+
+                    </section>
+
+
+                    {/* Subcategory Analytics */}
+
+                    <SubcategoryTable
+                        statistics={statistics}
+                        strengths={strengths}
+                        improvements={improvements}
+                    />
+
+
+                    {/* Methodology Disclaimer */}
+
+                    <div className="flex items-start gap-3 rounded-xl border bg-muted/30 p-4">
+
+                        <Info className="mt-0.5 h-5 w-5 shrink-0 text-muted-foreground" />
+
+                        <div className="space-y-1">
+
+                            <p className="text-sm font-medium">
+                                About these insights
+                            </p>
+
+                            <p className="text-xs leading-relaxed text-muted-foreground">
+                                Business insights are generated from AI-based
+                                aspect sentiment analysis and predefined
+                                business rules. Strength and priority scores
+                                are heuristic indicators, not validated
+                                measures of business performance or urgency.
+                                Recommendations are rule-based suggestions
+                                and should be reviewed alongside the original
+                                customer feedback. Model confidence does not
+                                guarantee prediction accuracy.
+                            </p>
+
+                        </div>
 
                     </div>
 
-                ) : (
+                </>
 
-                    <pre className="max-h-[650px] overflow-auto whitespace-pre-wrap rounded-lg bg-slate-100 p-4 text-xs">
-
-                        {JSON.stringify(improvements, null, 2)}
-
-                    </pre>
-
-                )}
-
-            </div>
-
-
-            {/* Subcategory Analytics Preview */}
-
-            <div className="rounded-xl border bg-white p-6">
-
-                <h2 className="mb-4 text-lg font-semibold">
-                    Subcategory Analytics — Development Preview
-                </h2>
-
-                <p className="mb-4 text-sm text-slate-500">
-                    Total subcategories: {statistics.length}
-                </p>
-
-                <pre className="max-h-[650px] overflow-auto whitespace-pre-wrap rounded-lg bg-slate-100 p-4 text-xs">
-
-                    {JSON.stringify(statistics, null, 2)}
-
-                </pre>
-
-            </div>
+            )}
 
         </div>
 
