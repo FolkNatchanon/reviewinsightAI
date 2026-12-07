@@ -1,0 +1,62 @@
+name: reviewinsight-ai
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+
+    image: reviewinsight-ai-backend:1.0
+
+    ports:
+      - "127.0.0.1:7860:7860"
+
+    environment:
+      MODEL_REPO_ID: ""
+      MODEL_REVISION: ""
+      HF_TOKEN: ""
+      ALLOWED_ORIGINS: "http://localhost:3000,http://127.0.0.1:3000"
+
+    volumes:
+      - type: bind
+        source: ./backend/model
+        target: /app/model
+        read_only: true
+        bind:
+          create_host_path: false
+
+      - huggingface-cache:/home/user/.cache/huggingface
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:7860/health', timeout=5)"
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 300s
+
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: "http://127.0.0.1:7860"
+
+    image: reviewinsight-ai-frontend:1.0
+
+    ports:
+      - "127.0.0.1:3000:3000"
+
+    depends_on:
+      backend:
+        condition: service_healthy
+
+    restart: unless-stopped
+
+volumes:
+  huggingface-cache:
