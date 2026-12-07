@@ -1,4 +1,8 @@
+import os
+
 from contextlib import asynccontextmanager
+
+from dotenv import load_dotenv
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -10,14 +14,51 @@ from core.model_loader import (
     LABEL_MAP,
 )
 
-from routers.analysis import router as analysis_router
-
 from core.semantic_model import load_semantic_model
-
 from core.semantic_categorizer import build_semantic_index
 
+from routers.analysis import router as analysis_router
 from routers.categories import router as categories_router
 
+
+load_dotenv()
+
+
+# ========================================
+# CORS Configuration
+# ========================================
+
+DEFAULT_ORIGINS = [
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+]
+
+
+def get_allowed_origins() -> list[str]:
+
+    configured_origins = os.getenv(
+        "ALLOWED_ORIGINS", ""
+    )
+
+    extra_origins = [
+        origin.strip().rstrip("/")
+        for origin in configured_origins.split(",")
+        if origin.strip()
+    ]
+
+    return list(
+        dict.fromkeys(
+            DEFAULT_ORIGINS + extra_origins
+        )
+    )
+
+
+ALLOWED_ORIGINS = get_allowed_origins()
+
+
+# ========================================
+# Application Lifespan
+# ========================================
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -25,6 +66,11 @@ async def lifespan(app: FastAPI):
     print("=" * 60)
     print("Starting ReviewInsight AI Backend")
     print("=" * 60)
+
+    print("Allowed CORS Origins:")
+
+    for origin in ALLOWED_ORIGINS:
+        print(f" - {origin}")
 
     print("Loading DistilBERT Sentiment Model...")
 
@@ -47,6 +93,10 @@ async def lifespan(app: FastAPI):
     print("ReviewInsight AI Backend shutting down...")
 
 
+# ========================================
+# FastAPI Application
+# ========================================
+
 app = FastAPI(
     title="ReviewInsight AI API",
     description=(
@@ -58,24 +108,34 @@ app = FastAPI(
 )
 
 
+# ========================================
+# CORS Middleware
+# ========================================
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:3000",
-        "http://127.0.0.1:3000",
-    ],
+    allow_origins=ALLOWED_ORIGINS,
     allow_credentials=False,
     allow_methods=["GET", "POST"],
     allow_headers=["*"],
 )
 
 
-app.include_router(analysis_router)
+# ========================================
+# API Routers
+# ========================================
 
+app.include_router(analysis_router)
 app.include_router(categories_router)
+
+
+# ========================================
+# System Endpoints
+# ========================================
 
 @app.get("/", tags=["System"])
 def root():
+
     return {
         "name": "ReviewInsight AI API",
         "version": "1.0.0",
@@ -85,12 +145,17 @@ def root():
 
 @app.get("/health", tags=["System"])
 def health():
+
     return {
         "status": "healthy",
         "model_loaded": True,
         "device": str(DEVICE),
     }
 
+
+# ========================================
+# Model Information
+# ========================================
 
 @app.get("/api/model/info", tags=["Model"])
 def model_info():

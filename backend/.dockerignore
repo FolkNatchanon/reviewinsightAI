@@ -1,0 +1,44 @@
+# Python environments
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+
+# Testing
+tests/
+test_*.py
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Evaluation
+evaluation/
+
+# Local AI model
+model/
+*.safetensors
+*.bin
+*.pt
+*.pth
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Git
+.git/
+.gitignore
+
+# Logs
+*.log
+
+# Operating system
+.DS_Store
+Thumbs.db
+Desktop.ini
