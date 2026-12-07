@@ -391,7 +391,8 @@ cd reviewinsightAI
 
 สามารถดาวน์โหลด Final Model ได้จากลิงก์ด้านล่าง:
 
-**[ดาวน์โหลด ReviewInsight AI Model]([https://drive.google.com/drive/folders/1Wq908oWJewyLARCyCTHhcb5Pz53Ki562?usp=sharing])**
+**[ดาวน์โหลด ReviewInsight AI Model](https://drive.google.com/drive/folders/1Wq908oWJewyLARCyCTHhcb5Pz53Ki562?usp=sharing)**
+
 
 ชื่อไฟล์:
 
