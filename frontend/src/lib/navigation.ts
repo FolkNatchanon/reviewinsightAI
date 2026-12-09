@@ -47,11 +47,6 @@ export const navigationGroups = [
                 url: "/categories",
                 icon: Tags,
             },
-            {
-                title: "About Model",
-                url: "/about-model",
-                icon: BrainCircuit,
-            },
         ],
     },
 ];
